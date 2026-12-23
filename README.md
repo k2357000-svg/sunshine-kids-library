@@ -8,9 +8,12 @@
 - `books/goodbye-xiaoju.html`：《再見了，小橘》（生命教育貓咪繪本・9/9 手繪水彩插畫）
 - `books/best-gift-no-money.html`：《最好的禮物不用錢》（友誼與金錢界線繪本・9/9 手繪水彩插畫）
 - `books/weekly-50-allowance.html`：《每週五十元的祕密魔法》（零用錢涵義與三罐存錢法・9/9 手繪水彩插畫）
-- `books/three-jars-magic.html`：《三個小罐子的魔法》（三罐日常實作與分享喜悅・6 幅手繪水彩＋3 幅插畫）
-- `books/allowance-notebook.html`：《小樂的零用錢筆記本》（圖畫記帳、不比較、不炫耀）
-- `images/`：各書手繪水彩插畫圖檔（`xiaoju/`、`bestgift/`、`allowance/`、`threejars/`）
+- `books/three-jars-magic.html`：《三個小罐子的魔法》（三罐日常實作與分享喜悅・9/9 手繪水彩插畫）
+- `books/allowance-notebook.html`：《小樂的零用錢筆記本》（圖畫記帳、不比較、不炫耀・6 幅手繪水彩＋3 幅插畫）
+- `images/`：各書手繪水彩插畫圖檔（`xiaoju/`、`bestgift/`、`allowance/`、`threejars/`、`notebook/`）
+
+## 線上版網址
+- https://k2357000-svg.github.io/sunshine-kids-library/
 
 ## 使用方式
 
