@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>陽光小書房｜台灣直式注音親子繪本館（5本完整系列・45/45全水彩典藏版）</title>
+  <title>陽光小書房｜台灣直式注音親子繪本館＋故事小遊戲樂園</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -299,6 +299,36 @@
     }
     .rec-pulsing { animation: recPulse 1.2s ease-in-out infinite; }
 
+    /* === MINI-GAME ARCADE ANIMATIONS (小遊戲可愛動畫) === */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translateY(14px) scale(0.8); }
+      35% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.15); }
+    }
+    @keyframes coinDrop {
+      0% { opacity: 0; transform: translateY(-28px) scale(0.85); }
+      65% { opacity: 1; transform: translateY(3px) scale(1.05); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popBounce {
+      0% { transform: scale(0.75); opacity: 0; }
+      65% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(0.94); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 18px rgba(245, 158, 11, 0); }
+    }
+    .anim-sway { transform-origin: 50% 85%; animation: gentleSway 3.4s ease-in-out infinite; }
+    .anim-float-up { animation: floatUpFade 1.5s ease-out forwards; }
+    .anim-coin-drop { animation: coinDrop 0.42s cubic-bezier(.22,1.28,.36,1) both; }
+    .anim-pop { animation: popBounce 0.42s cubic-bezier(.22,1.25,.36,1) both; }
+    .anim-breathe { animation: breatheRing 1.15s ease-in-out infinite; }
+
     .v-book-columns::-webkit-scrollbar { height: 7px; }
     .v-book-columns::-webkit-scrollbar-thumb {
       background: rgba(168, 134, 88, 0.35);
@@ -340,8 +370,8 @@
     // =========================================================================
     // 1. MERGED TAIWAN MOE ZHUYIN DICTIONARY & SVG VERTICAL-ZHUYIN ENGINE
     // =========================================================================
-    const CHAR_ZY = {"再":"ㄗㄞˋ","見":"ㄐㄧㄢˋ","了":"ㄌㄜ˙","小":"ㄒㄧㄠˇ","橘":"ㄐㄩˊ","一":"ㄧ","個":"ㄍㄜ˙","關":"ㄍㄨㄢ","於":"ㄩˊ","生":"ㄕㄥ","命":"ㄇㄧㄥˋ","告":"ㄍㄠˋ","別":"ㄅㄧㄝˊ","與":"ㄩˇ","愛":"ㄞˋ","的":"ㄉㄜ˙","故":"ㄍㄨˋ","事":"ㄕˋ","最":"ㄗㄨㄟˋ","好":"ㄏㄠˇ","朋":"ㄆㄥˊ","友":"ㄧㄡˇ","晴":"ㄑㄧㄥˊ","今":"ㄐㄧㄣ","年":"ㄋㄧㄢˊ","七":"ㄑㄧ","歲":"ㄙㄨㄟˋ","家":"ㄐㄧㄚ","裡":"ㄌㄧˇ","有":"ㄧㄡˇ","隻":"ㄓ","陪":"ㄆㄟˊ","他":"ㄊㄚ","長":"ㄓㄤˇ","大":"ㄉㄚˋ","色":"ㄙㄜˋ","貓":"ㄇㄠ","咪":"ㄇㄧ","名":"ㄇㄧㄥˊ","字":"ㄗˋ","叫":"ㄐㄧㄠˋ","每":"ㄇㄟˇ","天":"ㄊㄧㄢ","放":"ㄈㄤˋ","學":"ㄒㄩㄝˊ","回":"ㄏㄨㄟˊ","總":"ㄗㄨㄥˇ","是":"ㄕˋ","輕":"ㄑㄧㄥ","走":"ㄗㄡˇ","過":"ㄍㄨㄛˋ","來":"ㄌㄞˊ","用":"ㄩㄥˋ","頭":"ㄊㄡˊ","蹭":"ㄘㄥˋ","腳":"ㄐㄧㄠˇ","發":"ㄈㄚ","出":"ㄔㄨ","呼":"ㄏㄨ","嚕":"ㄌㄨ","聲":"ㄕㄥ","音":"ㄧㄣ","毛":"ㄇㄠˊ","軟":"ㄖㄨㄢˇ","暖":"ㄋㄨㄢˇ","喜":"ㄒㄧˇ","歡":"ㄏㄨㄢ","和":"ㄏㄢˋ","玩":"ㄨㄢˊ","逗":"ㄉㄡˋ","棒":"ㄅㄤˋ","累":"ㄌㄟˋ","就":"ㄐㄧㄡˋ","窩":"ㄨㄛ","在":"ㄗㄞˋ","窗":"ㄔㄨㄤ","臺":"ㄊㄞˊ","陽":"ㄧㄤˊ","光":"ㄍㄨㄤ","打":"ㄉㄚˇ","盹":"ㄉㄨㄣˇ","四":"ㄙˋ","季":"ㄐㄧˋ","媽":"ㄇㄚ","曾":"ㄘㄥˊ","經":"ㄐㄧㄥ","訴":"ㄙㄨˋ","時":"ㄕˊ","間":"ㄐㄧㄢ","得":"ㄉㄜ˙","比":"ㄅㄧˇ","人":"ㄖㄣˊ","類":"ㄌㄟˋ","快":"ㄎㄨㄞˋ","很":"ㄏㄣˇ","多":"ㄉㄨㄛ","牠":"ㄊㄚ","們":"ㄇㄣ˙","像":"ㄒㄧㄤˋ","我":"ㄨㄛˇ","幾":"ㄐㄧˇ","那":"ㄋㄚˋ","候":"ㄏㄡˋ","還":"ㄏㄞˊ","活":"ㄏㄨㄛˊ","力":"ㄌㄧˋ","跳":"ㄊㄧㄠˋ","能":"ㄋㄥˊ","站":"ㄓㄢˋ","上":"ㄕㄤˋ","高":"ㄍㄠ","書":"ㄕㄨ","櫃":"ㄍㄨㄟˋ","笑":"ㄒㄧㄠˋ","著":"ㄓㄜ˙","摸":"ㄇㄛ","下":"ㄒㄧㄚˋ","巴":"ㄅㄚ˙","說":"ㄕㄨㄛ","都":"ㄉㄡ","要":"ㄧㄠˋ","開":"ㄎㄞ","心":"ㄒㄧㄣ","起":"ㄑㄧˇ","慢":"ㄇㄢˋ","變":"ㄅㄧㄢˋ","步":"ㄅㄨˋ","秋":"ㄑㄧㄡ","到":"ㄉㄠˋ","風":"ㄈㄥ","吹":"ㄔㄨㄟ","涼":"ㄌㄧㄤˊ","現":"ㄒㄧㄢˋ","不":"ㄅㄨˋ","以":"ㄧˇ","前":"ㄑㄧㄢˊ","樣":"ㄧㄤˋ","追":"ㄓㄨㄟ","也":"ㄧㄝˇ","子":"ㄗ˙","常":"ㄔㄤˊ","只":"ㄓˇ","安":"ㄢ","靜":"ㄐㄧㄥˋ","灑":"ㄙㄚˇ","落":"ㄌㄨㄛˋ","抱":"ㄅㄠˋ","枕":"ㄓㄣˇ","休":"ㄒㄧㄡ","息":"ㄒㄧˊ","溫":"ㄨㄣ","柔":"ㄖㄡˊ","問":"ㄨㄣˋ","老":"ㄌㄠˇ","點":"ㄉㄧㄢˇ","呀":"ㄧㄚ˙","所":"ㄙㄨㄛˇ","動":"ㄉㄨㄥˋ","物":"ㄨˋ","會":"ㄏㄨㄟˋ","冬":"ㄉㄨㄥ","早":"ㄗㄠˇ","晨":"ㄔㄣˊ","紅":"ㄏㄨㄥˊ","眼":"ㄧㄢˇ","眶":"ㄎㄨㄤ","住":"ㄓㄨˋ","誠":"ㄔㄥˊ","實":"ㄕˊ","又":"ㄧㄡˋ","已":"ㄧˇ","昨":"ㄗㄨㄛˊ","晚":"ㄨㄢˇ","離":"ㄌㄧˊ","身":"ㄕㄣ","體":"ㄊㄧˇ","痛":"ㄊㄨㄥˋ","吸":"ㄒㄧ","醒":"ㄒㄧㄥˇ","這":"ㄓㄜˋ","死":"ㄙˇ","亡":"ㄨㄤˊ","淚":"ㄌㄟˋ","形":"ㄒㄧㄥˊ","狀":"ㄓㄨㄤˋ","客":"ㄎㄜˋ","廳":"ㄊㄧㄥ","聽":"ㄊㄧㄥ","飼":"ㄙˋ","料":"ㄌㄧㄠˋ","碗":"ㄨㄢˇ","擺":"ㄅㄞˇ","角":"ㄐㄧㄠˇ","覺":"ㄐㄩㄝˊ","空":"ㄎㄨㄥ","滴":"ㄉㄧ","掉":"ㄉㄧㄠˋ","擦":"ㄘㄚ","想":"ㄒㄧㄤˇ","直":"ㄓˊ","哭":"ㄎㄨ","丟":"ㄉㄧㄡ","臉":"ㄌㄧㄢˇ","流":"ㄌㄧㄡˊ","緊":"ㄐㄧㄣˇ","吧":"ㄅㄚ˙","因":"ㄧㄣ","為":"ㄨㄟˋ","儀":"ㄧˊ","式":"ㄕˋ","午":"ㄨˇ","把":"ㄅㄚˇ","羽":"ㄩˇ","相":"ㄒㄧㄤ","片":"ㄆㄧㄢˋ","旁":"ㄆㄤˊ","邊":"ㄅㄧㄢ","畫":"ㄏㄨㄚˋ","張":"ㄓㄤ","面":"ㄇㄧㄢˋ","太":"ㄊㄞˋ","綿":"ㄇㄧㄢˊ","雲":"ㄩㄣˊ","伸":"ㄕㄣ","懶":"ㄌㄢˇ","腰":"ㄧㄠ","對":"ㄉㄨㄟˋ","謝":"ㄒㄧㄝˋ","你":"ㄋㄧˇ","話":"ㄏㄨㄚˋ","永":"ㄩㄥˇ","遠":"ㄩㄢˇ","種":"ㄓㄨㄥˇ","紀":"ㄐㄧˋ","念":"ㄋㄧㄢˋ","曬":"ㄕㄞˋ","盆":"ㄆㄣˊ","栽":"ㄗㄞ","顆":"ㄎㄜ","向":"ㄒㄧㄤˋ","日":"ㄖˋ","葵":"ㄎㄨㄟˊ","自":"ㄗˋ","然":"ㄖㄢˊ","始":"ㄕˇ","結":"ㄐㄧㄝˊ","束":"ㄕㄨˋ","葉":"ㄧㄝˋ","泥":"ㄋㄧˊ","土":"ㄊㄨˇ","成":"ㄔㄥˊ","養":"ㄧㄤˇ","分":"ㄈㄣ","讓":"ㄖㄤˋ","新":"ㄒㄧㄣ","更":"ㄍㄥˋ","量":"ㄌㄧㄤˋ","替":"ㄊㄧˋ","澆":"ㄐㄧㄠ","水":"ㄕㄨㄟˇ","春":"ㄔㄨㄣ","次":"ㄘˋ","冒":"ㄇㄠˋ","嫩":"ㄋㄣˋ","綠":"ㄌㄩˋ","芽":"ㄧㄚˊ","朵":"ㄉㄨㄛˇ","金":"ㄐㄧㄣ","黃":"ㄏㄨㄤˊ","花":"ㄏㄨㄚ","瓣":"ㄅㄢˋ","微":"ㄨㄟˊ","晃":"ㄏㄨㄤˋ","正":"ㄓㄥˋ","舒":"ㄕㄨ","服":"ㄈㄨˊ","尾":"ㄨㄟˇ","蹲":"ㄉㄨㄣ","露":"ㄌㄨˋ","甜":"ㄊㄧㄢˊ","雖":"ㄙㄨㄟ","但":"ㄉㄢˋ","耍":"ㄕㄨㄚˇ","憶":"ㄧˋ","親":"ㄑㄧㄣ","共":"ㄍㄨㄥˋ","讀":"ㄉㄨˊ","哪":"ㄋㄚˇ","件":"ㄐㄧㄢˋ","情":"ㄑㄧㄥˊ","如":"ㄖㄨˊ","果":"ㄍㄨㄛˇ","什":"ㄕㄣˊ","麼":"ㄇㄜ˙","或":"ㄏㄨㄛˋ","幫":"ㄅㄤ","可":"ㄎㄜˇ","怎":"ㄗㄣˇ","美":"ㄇㄟˇ","留":"ㄌㄧㄡˊ","嗎":"ㄇㄚ˙","做":"ㄗㄨㄛˋ","當":"ㄉㄤ","搖":"ㄧㄠˊ","忍":"ㄖㄣˇ","代":"ㄉㄞˋ","表":"ㄅㄧㄠˇ","延":"ㄧㄢˊ","續":"ㄒㄩˋ","知":"ㄓ","道":"ㄉㄠˋ","去":"ㄑㄩˋ","樂":"ㄌㄜˋ","禮":"ㄌㄧˇ","錢":"ㄑㄧㄢˊ","享":"ㄒㄧㄤˇ","界":"ㄐㄧㄝˋ","線":"ㄒㄧㄢˋ","誼":"ㄧˋ","課":"ㄎㄜˋ","驚":"ㄐㄧㄥ","鐘":"ㄓㄨㄥ","響":"ㄒㄧㄤˇ","同":"ㄊㄨㄥˊ","阿":"ㄚ","寶":"ㄅㄠˇ","瞇":"ㄇㄧ","跑":"ㄆㄠˇ","找":"ㄓㄠˇ","從":"ㄘㄨㄥˊ","包":"ㄅㄠ","拿":"ㄋㄚˊ","亮":"ㄌㄧㄤˋ","晶":"ㄐㄧㄥ","鉛":"ㄑㄧㄢ","筆":"ㄅㄧˇ","盒":"ㄏㄜˊ","塞":"ㄙㄞ","進":"ㄐㄧㄣˋ","手":"ㄕㄡˇ","送":"ㄙㄨㄥˋ","接":"ㄐㄧㄝ","口":"ㄎㄡˇ","袋":"ㄉㄞˋ","掏":"ㄊㄠ","百":"ㄅㄞˇ","元":"ㄩㄢˊ","鈔":"ㄔㄠ","票":"ㄆㄧㄠˋ","給":"ㄍㄟˇ","怪":"ㄍㄨㄞˋ","感":"ㄍㄢˇ","看":"ㄎㄢˋ","愣":"ㄌㄥˋ","漂":"ㄆㄧㄠˋ","握":"ㄨㄛˋ","卻":"ㄑㄩㄝˋ","沉":"ㄔㄣˊ","拒":"ㄐㄩˋ","絕":"ㄐㄩㄝˊ","怕":"ㄆㄚˋ","難":"ㄋㄢˊ","先":"ㄒㄧㄢ","算":"ㄙㄨㄢˋ","立":"ㄌㄧˋ","刻":"ㄎㄜˋ","五":"ㄨˇ","十":"ㄕˊ","沒":"ㄇㄟˊ","氣":"ㄑㄧˋ","反":"ㄈㄢˇ","而":"ㄦˊ","馬":"ㄇㄚˇ","非":"ㄈㄟ","鬆":"ㄙㄨㄥ","原":"ㄩㄢˊ","遇":"ㄩˋ","定":"ㄉㄧㄥˋ","主":"ㄓㄨˇ","意":"ㄧˋ","商":"ㄕㄤ","收":"ㄕㄡ","解":"ㄐㄧㄝˇ","釋":"ㄕˋ","較":"ㄐㄧㄠˋ","貴":"ㄍㄨㄟˋ","東":"ㄉㄨㄥ","西":"ㄒㄧ","爸":"ㄅㄚˋ","辛":"ㄒㄧㄣ","苦":"ㄎㄨˇ","賺":"ㄓㄨㄢˋ","交":"ㄐㄧㄠ","才":"ㄘㄞˊ","許":"ㄒㄩˇ","呢":"ㄋㄜ˙","急":"ㄐㄧˊ","趕":"ㄍㄢˇ","奇":"ㄑㄧˊ","全":"ㄑㄩㄢˊ","部":"ㄅㄨˋ","紙":"ㄓˇ","兩":"ㄌㄧㄤˇ","圈":"ㄑㄩㄢ","己":"ㄐㄧˇ","卡":"ㄎㄚˇ","摺":"ㄓㄜˊ","貼":"ㄊㄧㄝ","具":"ㄐㄩˋ","重":"ㄓㄨㄥˋ","文":"ㄨㄣˊ","貌":"ㄇㄠˋ","喔":"ㄛ˙","請":"ㄑㄧㄥˇ","師":"ㄕ","忙":"ㄇㄤˊ","裝":"ㄓㄨㄤ","信":"ㄒㄧㄣˋ","封":"ㄈㄥ","連":"ㄌㄧㄢˊ","聯":"ㄌㄧㄢˊ","整":"ㄓㄥˇ","齊":"ㄑㄧˊ","絡":"ㄌㄨㄛˋ","簿":"ㄅㄨˋ","寫":"ㄒㄧㄝˇ","段":"ㄉㄨㄢˋ","隔":"ㄍㄜˊ","校":"ㄒㄧㄠˋ","轉":"ㄓㄨㄢˇ","稱":"ㄔㄥ","讚":"ㄗㄢˋ","懂":"ㄉㄨㄥˇ","保":"ㄅㄠˇ","護":"ㄏㄨˋ","勇":"ㄩㄥˇ","敢":"ㄍㄢˇ","思":"ㄙ","跟":"ㄍㄣ","教":"ㄐㄧㄠ","魔":"ㄇㄛˊ","法":"ㄈㄚˇ","句":"ㄐㄩˋ","容":"ㄖㄨㄥˊ","彩":"ㄘㄞˇ","架":"ㄐㄧㄚˋ","飛":"ㄈㄟ","機":"ㄐㄧ","操":"ㄘㄠ","場":"ㄔㄤˇ","賽":"ㄙㄞˋ","誰":"ㄕㄟˊ","終":"ㄓㄨㄥ","明":"ㄇㄧㄥˊ","白":"ㄅㄞˊ","真":"ㄓㄣ","需":"ㄒㄩ","買":"ㄇㄞˇ","些":"ㄒㄧㄝ","換":"ㄏㄨㄢˋ","後":"ㄏㄡˋ","辦":"ㄅㄢˋ","週":"ㄓㄡ","祕":"ㄇㄧˋ","密":"ㄇㄧˋ","星":"ㄒㄧㄥ","期":"ㄑㄧˊ","枚":"ㄇㄟˊ","硬":"ㄧㄥˋ","幣":"ㄅㄧˋ","舉":"ㄐㄩˇ","零":"ㄌㄧㄥˊ","食":"ㄕˊ","管":"ㄍㄨㄢˇ","理":"ㄌㄧˇ","員":"ㄩㄢˊ","平":"ㄆㄧㄥˊ","準":"ㄓㄨㄣˇ","備":"ㄅㄟˋ","吃":"ㄔ","飯":"ㄈㄢˋ","衣":"ㄧ","照":"ㄓㄠˋ","顧":"ㄍㄨˋ","決":"ㄐㄩㄝˊ","完":"ㄨㄢˊ","等":"ㄉㄥˇ","領":"ㄌㄧㄥˇ","逛":"ㄍㄨㄤˋ","店":"ㄉㄧㄢˋ","支":"ㄓ","竟":"ㄐㄧㄥˋ","三":"ㄙㄢ","睜":"ㄓㄥ","睛":"ㄐㄧㄥ","無":"ㄨˊ","限":"ㄒㄧㄢˋ","突":"ㄊㄨˊ","門":"ㄇㄣˊ","閃":"ㄕㄢˇ","扭":"ㄋㄧㄡˇ","蛋":"ㄉㄢˋ","剛":"ㄍㄤ","癢":"ㄧㄤˇ","提":"ㄊㄧˊ","停":"ㄊㄧㄥˊ","秒":"ㄇㄧㄠˇ","夢":"ㄇㄥˋ","待":"ㄉㄞˋ","久":"ㄐㄧㄡˇ","透":"ㄊㄡˋ","玻":"ㄅㄛ","璃":"ㄌㄧˊ","罐":"ㄍㄨㄢˋ","第":"ㄉㄧˋ","二":"ㄦˋ","存":"ㄘㄨㄣˊ","目":"ㄇㄨˋ","標":"ㄅㄧㄠ","投":"ㄊㄡˊ","箱":"ㄒㄧㄤ","叮":"ㄉㄧㄥ","噹":"ㄉㄤ","專":"ㄓㄨㄢ","衝":"ㄔㄨㄥ","士":"ㄕˋ","深":"ㄕㄣ","數":"ㄕㄨˇ","越":"ㄩㄝˋ","便":"ㄅㄧㄢˋ","繼":"ㄐㄧˋ","豎":"ㄕㄨˋ","拇":"ㄇㄨˇ","指":"ㄓˇ","厲":"ㄌㄧˋ","害":"ㄏㄞˋ","靠":"ㄎㄠˋ","倒":"ㄉㄠˋ","仔":"ㄗˇ","細":"ㄒㄧˋ","滿":"ㄇㄢˇ","闆":"ㄅㄢˇ","任":"ㄖㄣˋ","何":"ㄏㄜˊ","珍":"ㄓㄣ","涵":"ㄏㄢˊ","義":"ㄧˋ","考":"ㄎㄠˇ","負":"ㄈㄨˋ","責":"ㄗㄜˊ","認":"ㄖㄣˋ","識":"ㄕˋ","選":"ㄒㄩㄢˇ","擇":"ㄗㄜˊ","配":"ㄆㄟˋ","房":"ㄈㄤˊ","練":"ㄌㄧㄢˋ","習":"ㄒㄧˊ","題":"ㄊㄧˊ","排":"ㄆㄞˊ","桌":"ㄓㄨㄛ","虹":"ㄏㄨㄥˊ","拍":"ㄆㄞ","它":"ㄊㄚ","恐":"ㄎㄨㄥˇ","龍":"ㄌㄨㄥˊ","橡":"ㄒㄧㄤˋ","皮":"ㄆㄧˊ","本":"ㄅㄣˇ","受":"ㄕㄡˋ","範":"ㄈㄢˋ","圍":"ㄨㄟˊ","內":"ㄋㄟˋ","固":"ㄍㄨˋ","銀":"ㄧㄣˊ","疊":"ㄉㄧㄝˊ","加":"ㄐㄧㄚ","座":"ㄗㄨㄛˋ","山":"ㄕㄢ","捧":"ㄆㄥˇ","亂":"ㄌㄨㄢˋ","助":"ㄓㄨˋ","達":"ㄉㄚˊ","末":"ㄇㄛˋ","利":"ㄌㄧˋ","狗":"ㄍㄡˇ","胸":"ㄒㄩㄥ","嬤":"ㄇㄚˋ","月":"ㄩㄝˋ","散":"ㄙㄢˋ","條":"ㄊㄧㄠˊ","懷":"ㄏㄨㄞˊ","市":"ㄕˋ","嘟":"ㄉㄨ","嘴":"ㄗㄨㄟˇ","耐":"ㄋㄞˋ","鼓":"ㄍㄨˇ","勵":"ㄌㄧˋ","足":"ㄗㄨˊ","雙":"ㄕㄨㄤ","倍":"ㄅㄟˋ","記":"ㄐㄧˋ","帳":"ㄓㄤˋ","惜":"ㄒㄧˊ","聊":"ㄌㄧㄠˊ","則":"ㄗㄜˊ","特":"ㄊㄜˋ","工":"ㄍㄨㄥ","作":"ㄗㄨㄛˋ","獎":"ㄐㄧㄤˇ","庭":"ㄊㄧㄥˊ","計":"ㄐㄧˋ","規":"ㄍㄨㄟ","清":"ㄑㄧㄥ","楚":"ㄔㄨˇ","偵":"ㄓㄣ","探":"ㄊㄢˋ","塊":"ㄎㄨㄞˋ","旅":"ㄌㄩˇ","行":"ㄒㄧㄥˊ","炫":"ㄒㄩㄢˋ","耀":"ㄧㄠˋ","班":"ㄅㄢ","飲":"ㄧㄣˇ","喝":"ㄏㄜ","壺":"ㄏㄨˊ","夠":"ㄍㄡˋ","球":"ㄑㄧㄡˊ","羨":"ㄒㄧㄢˋ","慕":"ㄇㄨˋ","方":"ㄈㄤ","積":"ㄐㄧ","木":"ㄇㄨˋ","底":"ㄉㄧˇ","翻":"ㄈㄢ","費":"ㄈㄟˋ","往":"ㄨㄤˇ","糖":"ㄊㄤˊ","合":"ㄏㄜˊ","充":"ㄔㄨㄥ","少":"ㄕㄠˇ","錄":"ㄌㄨˋ","案":"ㄢˋ","應":"ㄧㄥˋ","係":"ㄒㄧˋ","帶":"ㄉㄞˋ","約":"ㄩㄝ","圖":"ㄊㄨˊ","財":"ㄘㄞˊ"};
-    const WORD_OVERRIDES = {"媽媽":["ㄇㄚ","ㄇㄚ˙"],"尾巴":["ㄨㄟˇ","ㄅㄚ˙"],"下巴":["ㄒㄧㄚˋ","ㄅㄚ˙"],"一下":["ㄧ","ㄒㄧㄚˋ"],"樣子":["ㄧㄤˋ","ㄗ˙"],"種子":["ㄓㄨㄥˇ","ㄗ˙"],"種下":["ㄓㄨㄥˋ","ㄒㄧㄚˋ"],"謝謝":["ㄒㄧㄝˋ","ㄒㄧㄝ˙"],"相片":["ㄒㄧㄤˋ","ㄆㄧㄢˋ"],"養分":["ㄧㄤˇ","ㄈㄣˋ"],"長大":["ㄓㄤˇ","ㄉㄚˋ"],"親子":["ㄑㄧㄣ","ㄗˇ"],"休息":["ㄒㄧㄡ","ㄒㄧˊ"],"舒服":["ㄕㄨ","ㄈㄨˊ"],"貓咪":["ㄇㄠ","ㄇㄧ"],"爸爸":["ㄅㄚˋ","ㄅㄚ˙"],"著急":["ㄓㄠˊ","ㄐㄧˊ"],"還給":["ㄏㄨㄢˊ","ㄍㄟˇ"],"還回去":["ㄏㄨㄢˊ","ㄏㄨㄟˊ","ㄑㄩˋ"],"好奇":["ㄏㄠˋ","ㄑㄧˊ"],"意思":["ㄧˋ","ㄙ˙"],"袋子":["ㄉㄞˋ","ㄗ˙"],"句子":["ㄐㄩˋ","ㄗ˙"],"商量":["ㄕㄤ","ㄌㄧㄤˊ"],"操場":["ㄘㄠ","ㄔㄤˇ"],"微風":["ㄨㄟˊ","ㄈㄥ"],"力量":["ㄌㄧˋ","ㄌㄧㄤˋ"],"分享":["ㄈㄣ","ㄒㄧㄤˇ"],"分配":["ㄈㄣ","ㄆㄟˋ"],"相信":["ㄒㄧㄤ","ㄒㄧㄣˋ"],"思考":["ㄙ","ㄎㄠˇ"],"罐子":["ㄍㄨㄢˋ","ㄗ˙"],"星期":["ㄒㄧㄥ","ㄑㄧˊ"],"玻璃":["ㄅㄛ","ㄌㄧˊ"],"拇指":["ㄇㄨˇ","ㄓˇ"],"仔細":["ㄗˇ","ㄒㄧˋ"],"忽然":["ㄏㄨ","ㄖㄢˊ"],"突然":["ㄊㄨˊ","ㄖㄢˊ"],"阿嬤":["ㄚ","ㄇㄚˋ"],"便宜":["ㄆㄧㄢˊ","ㄧˊ"],"便利":["ㄅㄧㄢˋ","ㄌㄧˋ"],"散步":["ㄙㄢˋ","ㄅㄨˋ"],"旅行":["ㄌㄩˇ","ㄒㄧㄥˊ"],"回應":["ㄏㄨㄟˊ","ㄧㄥˋ"],"橡皮":["ㄒㄧㄤˋ","ㄆㄧˊ"],"筆記":["ㄅㄧˇ","ㄐㄧˋ"],"記錄":["ㄐㄧˋ","ㄌㄨˋ"],"計畫":["ㄐㄧˋ","ㄏㄨㄚˋ"],"清楚":["ㄑㄧㄥ","ㄔㄨˇ"],"一清二楚":["ㄧ","ㄑㄧㄥ","ㄦˋ","ㄔㄨˇ"],"暖呼呼":["ㄋㄨㄢˇ","ㄏㄨ","ㄏㄨ"],"關係":["ㄍㄨㄢ","ㄒㄧ˙"]};
+    const CHAR_ZY = {"再":"ㄗㄞˋ","見":"ㄐㄧㄢˋ","了":"ㄌㄜ˙","小":"ㄒㄧㄠˇ","橘":"ㄐㄩˊ","一":"ㄧ","個":"ㄍㄜ˙","關":"ㄍㄨㄢ","於":"ㄩˊ","生":"ㄕㄥ","命":"ㄇㄧㄥˋ","告":"ㄍㄠˋ","別":"ㄅㄧㄝˊ","與":"ㄩˇ","愛":"ㄞˋ","的":"ㄉㄜ˙","故":"ㄍㄨˋ","事":"ㄕˋ","最":"ㄗㄨㄟˋ","好":"ㄏㄠˇ","朋":"ㄆㄥˊ","友":"ㄧㄡˇ","晴":"ㄑㄧㄥˊ","今":"ㄐㄧㄣ","年":"ㄋㄧㄢˊ","七":"ㄑㄧ","歲":"ㄙㄨㄟˋ","家":"ㄐㄧㄚ","裡":"ㄌㄧˇ","有":"ㄧㄡˇ","隻":"ㄓ","陪":"ㄆㄟˊ","他":"ㄊㄚ","長":"ㄓㄤˇ","大":"ㄉㄚˋ","色":"ㄙㄜˋ","貓":"ㄇㄠ","咪":"ㄇㄧ","名":"ㄇㄧㄥˊ","字":"ㄗˋ","叫":"ㄐㄧㄠˋ","每":"ㄇㄟˇ","天":"ㄊㄧㄢ","放":"ㄈㄤˋ","學":"ㄒㄩㄝˊ","回":"ㄏㄨㄟˊ","總":"ㄗㄨㄥˇ","是":"ㄕˋ","輕":"ㄑㄧㄥ","走":"ㄗㄡˇ","過":"ㄍㄨㄛˋ","來":"ㄌㄞˊ","用":"ㄩㄥˋ","頭":"ㄊㄡˊ","蹭":"ㄘㄥˋ","腳":"ㄐㄧㄠˇ","發":"ㄈㄚ","出":"ㄔㄨ","呼":"ㄏㄨ","嚕":"ㄌㄨ","聲":"ㄕㄥ","音":"ㄧㄣ","毛":"ㄇㄠˊ","軟":"ㄖㄨㄢˇ","暖":"ㄋㄨㄢˇ","喜":"ㄒㄧˇ","歡":"ㄏㄨㄢ","和":"ㄏㄢˋ","玩":"ㄨㄢˊ","逗":"ㄉㄡˋ","棒":"ㄅㄤˋ","累":"ㄌㄟˋ","就":"ㄐㄧㄡˋ","窩":"ㄨㄛ","在":"ㄗㄞˋ","窗":"ㄔㄨㄤ","臺":"ㄊㄞˊ","陽":"ㄧㄤˊ","光":"ㄍㄨㄤ","打":"ㄉㄚˇ","盹":"ㄉㄨㄣˇ","四":"ㄙˋ","季":"ㄐㄧˋ","媽":"ㄇㄚ","曾":"ㄘㄥˊ","經":"ㄐㄧㄥ","訴":"ㄙㄨˋ","時":"ㄕˊ","間":"ㄐㄧㄢ","得":"ㄉㄜ˙","比":"ㄅㄧˇ","人":"ㄖㄣˊ","類":"ㄌㄟˋ","快":"ㄎㄨㄞˋ","很":"ㄏㄣˇ","多":"ㄉㄨㄛ","牠":"ㄊㄚ","們":"ㄇㄣ˙","像":"ㄒㄧㄤˋ","我":"ㄨㄛˇ","幾":"ㄐㄧˇ","那":"ㄋㄚˋ","候":"ㄏㄡˋ","還":"ㄏㄞˊ","活":"ㄏㄨㄛˊ","力":"ㄌㄧˋ","跳":"ㄊㄧㄠˋ","能":"ㄋㄥˊ","站":"ㄓㄢˋ","上":"ㄕㄤˋ","高":"ㄍㄠ","書":"ㄕㄨ","櫃":"ㄍㄨㄟˋ","笑":"ㄒㄧㄠˋ","著":"ㄓㄜ˙","摸":"ㄇㄛ","下":"ㄒㄧㄚˋ","巴":"ㄅㄚ˙","說":"ㄕㄨㄛ","都":"ㄉㄡ","要":"ㄧㄠˋ","開":"ㄎㄞ","心":"ㄒㄧㄣ","起":"ㄑㄧˇ","慢":"ㄇㄢˋ","變":"ㄅㄧㄢˋ","步":"ㄅㄨˋ","秋":"ㄑㄧㄡ","到":"ㄉㄠˋ","風":"ㄈㄥ","吹":"ㄔㄨㄟ","涼":"ㄌㄧㄤˊ","現":"ㄒㄧㄢˋ","不":"ㄅㄨˋ","以":"ㄧˇ","前":"ㄑㄧㄢˊ","樣":"ㄧㄤˋ","追":"ㄓㄨㄟ","也":"ㄧㄝˇ","子":"ㄗ˙","常":"ㄔㄤˊ","只":"ㄓˇ","安":"ㄢ","靜":"ㄐㄧㄥˋ","灑":"ㄙㄚˇ","落":"ㄌㄨㄛˋ","抱":"ㄅㄠˋ","枕":"ㄓㄣˇ","休":"ㄒㄧㄡ","息":"ㄒㄧˊ","溫":"ㄨㄣ","柔":"ㄖㄡˊ","問":"ㄨㄣˋ","老":"ㄌㄠˇ","點":"ㄉㄧㄢˇ","呀":"ㄧㄚ˙","所":"ㄙㄨㄛˇ","動":"ㄉㄨㄥˋ","物":"ㄨˋ","會":"ㄏㄨㄟˋ","冬":"ㄉㄨㄥ","早":"ㄗㄠˇ","晨":"ㄔㄣˊ","紅":"ㄏㄨㄥˊ","眼":"ㄧㄢˇ","眶":"ㄎㄨㄤ","住":"ㄓㄨˋ","誠":"ㄔㄥˊ","實":"ㄕˊ","又":"ㄧㄡˋ","已":"ㄧˇ","昨":"ㄗㄨㄛˊ","晚":"ㄨㄢˇ","離":"ㄌㄧˊ","身":"ㄕㄣ","體":"ㄊㄧˇ","痛":"ㄊㄨㄥˋ","吸":"ㄒㄧ","醒":"ㄒㄧㄥˇ","這":"ㄓㄜˋ","死":"ㄙˇ","亡":"ㄨㄤˊ","淚":"ㄌㄟˋ","形":"ㄒㄧㄥˊ","狀":"ㄓㄨㄤˋ","客":"ㄎㄜˋ","廳":"ㄊㄧㄥ","聽":"ㄊㄧㄥ","飼":"ㄙˋ","料":"ㄌㄧㄠˋ","碗":"ㄨㄢˇ","擺":"ㄅㄞˇ","角":"ㄐㄧㄠˇ","覺":"ㄐㄩㄝˊ","空":"ㄎㄨㄥ","滴":"ㄉㄧ","掉":"ㄉㄧㄠˋ","擦":"ㄘㄚ","想":"ㄒㄧㄤˇ","直":"ㄓˊ","哭":"ㄎㄨ","丟":"ㄉㄧㄡ","臉":"ㄌㄧㄢˇ","流":"ㄌㄧㄡˊ","緊":"ㄐㄧㄣˇ","吧":"ㄅㄚ˙","因":"ㄧㄣ","為":"ㄨㄟˋ","儀":"ㄧˊ","式":"ㄕˋ","午":"ㄨˇ","把":"ㄅㄚˇ","羽":"ㄩˇ","相":"ㄒㄧㄤ","片":"ㄆㄧㄢˋ","旁":"ㄆㄤˊ","邊":"ㄅㄧㄢ","畫":"ㄏㄨㄚˋ","張":"ㄓㄤ","面":"ㄇㄧㄢˋ","太":"ㄊㄞˋ","綿":"ㄇㄧㄢˊ","雲":"ㄩㄣˊ","伸":"ㄕㄣ","懶":"ㄌㄢˇ","腰":"ㄧㄠ","對":"ㄉㄨㄟˋ","謝":"ㄒㄧㄝˋ","你":"ㄋㄧˇ","話":"ㄏㄨㄚˋ","永":"ㄩㄥˇ","遠":"ㄩㄢˇ","種":"ㄓㄨㄥˇ","紀":"ㄐㄧˋ","念":"ㄋㄧㄢˋ","曬":"ㄕㄞˋ","盆":"ㄆㄣˊ","栽":"ㄗㄞ","顆":"ㄎㄜ","向":"ㄒㄧㄤˋ","日":"ㄖˋ","葵":"ㄎㄨㄟˊ","自":"ㄗˋ","然":"ㄖㄢˊ","始":"ㄕˇ","結":"ㄐㄧㄝˊ","束":"ㄕㄨˋ","葉":"ㄧㄝˋ","泥":"ㄋㄧˊ","土":"ㄊㄨˇ","成":"ㄔㄥˊ","養":"ㄧㄤˇ","分":"ㄈㄣ","讓":"ㄖㄤˋ","新":"ㄒㄧㄣ","更":"ㄍㄥˋ","量":"ㄌㄧㄤˋ","替":"ㄊㄧˋ","澆":"ㄐㄧㄠ","水":"ㄕㄨㄟˇ","春":"ㄔㄨㄣ","次":"ㄘˋ","冒":"ㄇㄠˋ","嫩":"ㄋㄣˋ","綠":"ㄌㄩˋ","芽":"ㄧㄚˊ","朵":"ㄉㄨㄛˇ","金":"ㄐㄧㄣ","黃":"ㄏㄨㄤˊ","花":"ㄏㄨㄚ","瓣":"ㄅㄢˋ","微":"ㄨㄟˊ","晃":"ㄏㄨㄤˋ","正":"ㄓㄥˋ","舒":"ㄕㄨ","服":"ㄈㄨˊ","尾":"ㄨㄟˇ","蹲":"ㄉㄨㄣ","露":"ㄌㄨˋ","甜":"ㄊㄧㄢˊ","雖":"ㄙㄨㄟ","但":"ㄉㄢˋ","耍":"ㄕㄨㄚˇ","憶":"ㄧˋ","親":"ㄑㄧㄣ","共":"ㄍㄨㄥˋ","讀":"ㄉㄨˊ","哪":"ㄋㄚˇ","件":"ㄐㄧㄢˋ","情":"ㄑㄧㄥˊ","如":"ㄖㄨˊ","果":"ㄍㄨㄛˇ","什":"ㄕㄣˊ","麼":"ㄇㄜ˙","或":"ㄏㄨㄛˋ","幫":"ㄅㄤ","可":"ㄎㄜˇ","怎":"ㄗㄣˇ","美":"ㄇㄟˇ","留":"ㄌㄧㄡˊ","嗎":"ㄇㄚ˙","做":"ㄗㄨㄛˋ","當":"ㄉㄤ","搖":"ㄧㄠˊ","忍":"ㄖㄣˇ","代":"ㄉㄞˋ","表":"ㄅㄧㄠˇ","延":"ㄧㄢˊ","續":"ㄒㄩˋ","知":"ㄓ","道":"ㄉㄠˋ","去":"ㄑㄩˋ","樂":"ㄌㄜˋ","禮":"ㄌㄧˇ","錢":"ㄑㄧㄢˊ","享":"ㄒㄧㄤˇ","界":"ㄐㄧㄝˋ","線":"ㄒㄧㄢˋ","誼":"ㄧˋ","課":"ㄎㄜˋ","驚":"ㄐㄧㄥ","鐘":"ㄓㄨㄥ","響":"ㄒㄧㄤˇ","同":"ㄊㄨㄥˊ","阿":"ㄚ","寶":"ㄅㄠˇ","瞇":"ㄇㄧ","跑":"ㄆㄠˇ","找":"ㄓㄠˇ","從":"ㄘㄨㄥˊ","包":"ㄅㄠ","拿":"ㄋㄚˊ","亮":"ㄌㄧㄤˋ","晶":"ㄐㄧㄥ","鉛":"ㄑㄧㄢ","筆":"ㄅㄧˇ","盒":"ㄏㄜˊ","塞":"ㄙㄞ","進":"ㄐㄧㄣˋ","手":"ㄕㄡˇ","送":"ㄙㄨㄥˋ","接":"ㄐㄧㄝ","口":"ㄎㄡˇ","袋":"ㄉㄞˋ","掏":"ㄊㄠ","百":"ㄅㄞˇ","元":"ㄩㄢˊ","鈔":"ㄔㄠ","票":"ㄆㄧㄠˋ","給":"ㄍㄟˇ","怪":"ㄍㄨㄞˋ","感":"ㄍㄢˇ","看":"ㄎㄢˋ","愣":"ㄌㄥˋ","漂":"ㄆㄧㄠˋ","握":"ㄨㄛˋ","卻":"ㄑㄩㄝˋ","沉":"ㄔㄣˊ","拒":"ㄐㄩˋ","絕":"ㄐㄩㄝˊ","怕":"ㄆㄚˋ","難":"ㄋㄢˊ","先":"ㄒㄧㄢ","算":"ㄙㄨㄢˋ","立":"ㄌㄧˋ","刻":"ㄎㄜˋ","五":"ㄨˇ","十":"ㄕˊ","沒":"ㄇㄟˊ","氣":"ㄑㄧˋ","反":"ㄈㄢˇ","而":"ㄦˊ","馬":"ㄇㄚˇ","非":"ㄈㄟ","鬆":"ㄙㄨㄥ","原":"ㄩㄢˊ","遇":"ㄩˋ","定":"ㄉㄧㄥˋ","主":"ㄓㄨˇ","意":"ㄧˋ","商":"ㄕㄤ","收":"ㄕㄡ","解":"ㄐㄧㄝˇ","釋":"ㄕˋ","較":"ㄐㄧㄠˋ","貴":"ㄍㄨㄟˋ","東":"ㄉㄨㄥ","西":"ㄒㄧ","爸":"ㄅㄚˋ","辛":"ㄒㄧㄣ","苦":"ㄎㄨˇ","賺":"ㄓㄨㄢˋ","交":"ㄐㄧㄠ","才":"ㄘㄞˊ","許":"ㄒㄩˇ","呢":"ㄋㄜ˙","急":"ㄐㄧˊ","趕":"ㄍㄢˇ","奇":"ㄑㄧˊ","全":"ㄑㄩㄢˊ","部":"ㄅㄨˋ","紙":"ㄓˇ","兩":"ㄌㄧㄤˇ","圈":"ㄑㄩㄢ","己":"ㄐㄧˇ","卡":"ㄎㄚˇ","摺":"ㄓㄜˊ","貼":"ㄊㄧㄝ","具":"ㄐㄩˋ","重":"ㄓㄨㄥˋ","文":"ㄨㄣˊ","貌":"ㄇㄠˋ","喔":"ㄛ˙","請":"ㄑㄧㄥˇ","師":"ㄕ","忙":"ㄇㄤˊ","裝":"ㄓㄨㄤ","信":"ㄒㄧㄣˋ","封":"ㄈㄥ","連":"ㄌㄧㄢˊ","聯":"ㄌㄧㄢˊ","整":"ㄓㄥˇ","齊":"ㄑㄧˊ","絡":"ㄌㄨㄛˋ","簿":"ㄅㄨˋ","寫":"ㄒㄧㄝˇ","段":"ㄉㄨㄢˋ","隔":"ㄍㄜˊ","校":"ㄒㄧㄠˋ","轉":"ㄓㄨㄢˇ","稱":"ㄔㄥ","讚":"ㄗㄢˋ","懂":"ㄉㄨㄥˇ","保":"ㄅㄠˇ","護":"ㄏㄨˋ","勇":"ㄩㄥˇ","敢":"ㄍㄢˇ","思":"ㄙ","跟":"ㄍㄣ","教":"ㄐㄧㄠ","魔":"ㄇㄛˊ","法":"ㄈㄚˇ","句":"ㄐㄩˋ","容":"ㄖㄨㄥˊ","彩":"ㄘㄞˇ","架":"ㄐㄧㄚˋ","飛":"ㄈㄟ","機":"ㄐㄧ","操":"ㄘㄠ","場":"ㄔㄤˇ","賽":"ㄙㄞˋ","誰":"ㄕㄟˊ","終":"ㄓㄨㄥ","明":"ㄇㄧㄥˊ","白":"ㄅㄞˊ","真":"ㄓㄣ","需":"ㄒㄩ","買":"ㄇㄞˇ","些":"ㄒㄧㄝ","換":"ㄏㄨㄢˋ","後":"ㄏㄡˋ","辦":"ㄅㄢˋ","週":"ㄓㄡ","祕":"ㄇㄧˋ","密":"ㄇㄧˋ","星":"ㄒㄧㄥ","期":"ㄑㄧˊ","枚":"ㄇㄟˊ","硬":"ㄧㄥˋ","幣":"ㄅㄧˋ","舉":"ㄐㄩˇ","零":"ㄌㄧㄥˊ","食":"ㄕˊ","管":"ㄍㄨㄢˇ","理":"ㄌㄧˇ","員":"ㄩㄢˊ","平":"ㄆㄧㄥˊ","準":"ㄓㄨㄣˇ","備":"ㄅㄟˋ","吃":"ㄔ","飯":"ㄈㄢˋ","衣":"ㄧ","照":"ㄓㄠˋ","顧":"ㄍㄨˋ","決":"ㄐㄩㄝˊ","完":"ㄨㄢˊ","等":"ㄉㄥˇ","領":"ㄌㄧㄥˇ","逛":"ㄍㄨㄤˋ","店":"ㄉㄧㄢˋ","支":"ㄓ","竟":"ㄐㄧㄥˋ","三":"ㄙㄢ","睜":"ㄓㄥ","睛":"ㄐㄧㄥ","無":"ㄨˊ","限":"ㄒㄧㄢˋ","突":"ㄊㄨˊ","門":"ㄇㄣˊ","閃":"ㄕㄢˇ","扭":"ㄋㄧㄡˇ","蛋":"ㄉㄢˋ","剛":"ㄍㄤ","癢":"ㄧㄤˇ","提":"ㄊㄧˊ","停":"ㄊㄧㄥˊ","秒":"ㄇㄧㄠˇ","夢":"ㄇㄥˋ","待":"ㄉㄞˋ","久":"ㄐㄧㄡˇ","透":"ㄊㄡˋ","玻":"ㄅㄛ","璃":"ㄌㄧˊ","罐":"ㄍㄨㄢˋ","第":"ㄉㄧˋ","二":"ㄦˋ","存":"ㄘㄨㄣˊ","目":"ㄇㄨˋ","標":"ㄅㄧㄠ","投":"ㄊㄡˊ","箱":"ㄒㄧㄤ","叮":"ㄉㄧㄥ","噹":"ㄉㄤ","專":"ㄓㄨㄢ","衝":"ㄔㄨㄥ","士":"ㄕˋ","深":"ㄕㄣ","數":"ㄕㄨˇ","越":"ㄩㄝˋ","便":"ㄅㄧㄢˋ","繼":"ㄐㄧˋ","豎":"ㄕㄨˋ","拇":"ㄇㄨˇ","指":"ㄓˇ","厲":"ㄌㄧˋ","害":"ㄏㄞˋ","靠":"ㄎㄠˋ","倒":"ㄉㄠˋ","仔":"ㄗˇ","細":"ㄒㄧˋ","滿":"ㄇㄢˇ","闆":"ㄅㄢˇ","任":"ㄖㄣˋ","何":"ㄏㄜˊ","珍":"ㄓㄣ","涵":"ㄏㄢˊ","義":"ㄧˋ","考":"ㄎㄠˇ","負":"ㄈㄨˋ","責":"ㄗㄜˊ","認":"ㄖㄣˋ","識":"ㄕˋ","選":"ㄒㄩㄢˇ","擇":"ㄗㄜˊ","配":"ㄆㄟˋ","房":"ㄈㄤˊ","練":"ㄌㄧㄢˋ","習":"ㄒㄧˊ","題":"ㄊㄧˊ","排":"ㄆㄞˊ","桌":"ㄓㄨㄛ","虹":"ㄏㄨㄥˊ","拍":"ㄆㄞ","它":"ㄊㄚ","恐":"ㄎㄨㄥˇ","龍":"ㄌㄨㄥˊ","橡":"ㄒㄧㄤˋ","皮":"ㄆㄧˊ","本":"ㄅㄣˇ","受":"ㄕㄡˋ","範":"ㄈㄢˋ","圍":"ㄨㄟˊ","內":"ㄋㄟˋ","固":"ㄍㄨˋ","銀":"ㄧㄣˊ","疊":"ㄉㄧㄝˊ","加":"ㄐㄧㄚ","座":"ㄗㄨㄛˋ","山":"ㄕㄢ","捧":"ㄆㄥˇ","亂":"ㄌㄨㄢˋ","助":"ㄓㄨˋ","達":"ㄉㄚˊ","末":"ㄇㄛˋ","利":"ㄌㄧˋ","狗":"ㄍㄡˇ","胸":"ㄒㄩㄥ","嬤":"ㄇㄚˋ","月":"ㄩㄝˋ","散":"ㄙㄢˋ","條":"ㄊㄧㄠˊ","懷":"ㄏㄨㄞˊ","市":"ㄕˋ","嘟":"ㄉㄨ","嘴":"ㄗㄨㄟˇ","耐":"ㄋㄞˋ","鼓":"ㄍㄨˇ","勵":"ㄌㄧˋ","足":"ㄗㄨˊ","雙":"ㄕㄨㄤ","倍":"ㄅㄟˋ","記":"ㄐㄧˋ","帳":"ㄓㄤˋ","惜":"ㄒㄧˊ","聊":"ㄌㄧㄠˊ","則":"ㄗㄜˊ","特":"ㄊㄜˋ","工":"ㄍㄨㄥ","作":"ㄗㄨㄛˋ","獎":"ㄐㄧㄤˇ","庭":"ㄊㄧㄥˊ","計":"ㄐㄧˋ","規":"ㄍㄨㄟ","清":"ㄑㄧㄥ","楚":"ㄔㄨˇ","偵":"ㄓㄣ","探":"ㄊㄢˋ","塊":"ㄎㄨㄞˋ","旅":"ㄌㄩˇ","行":"ㄒㄧㄥˊ","炫":"ㄒㄩㄢˋ","耀":"ㄧㄠˋ","班":"ㄅㄢ","飲":"ㄧㄣˇ","喝":"ㄏㄜ","壺":"ㄏㄨˊ","夠":"ㄍㄡˋ","球":"ㄑㄧㄡˊ","羨":"ㄒㄧㄢˋ","慕":"ㄇㄨˋ","方":"ㄈㄤ","積":"ㄐㄧ","木":"ㄇㄨˋ","底":"ㄉㄧˇ","翻":"ㄈㄢ","費":"ㄈㄟˋ","往":"ㄨㄤˇ","糖":"ㄊㄤˊ","合":"ㄏㄜˊ","充":"ㄔㄨㄥ","少":"ㄕㄠˇ","錄":"ㄌㄨˋ","案":"ㄢˋ","應":"ㄧㄥˋ","係":"ㄒㄧˋ","帶":"ㄉㄞˋ","約":"ㄩㄝ","圖":"ㄊㄨˊ","財":"ㄘㄞˊ","遊":"ㄧㄡˊ","戲":"ㄒㄧˋ","園":"ㄩㄢˊ","挑":"ㄊㄧㄠ","戰":"ㄓㄢˋ","徽":"ㄏㄨㄟ","章":"ㄓㄤ","集":"ㄐㄧˊ","賀":"ㄏㄜˋ","恭":"ㄍㄨㄥ","試":"ㄕˋ","渴":"ㄎㄜˇ","莖":"ㄐㄧㄥ","苞":"ㄅㄠ","綻":"ㄓㄢˋ","驗":"ㄧㄢˋ","偷":"ㄊㄡ","擔":"ㄉㄢ","超":"ㄔㄠ","盤":"ㄆㄢˊ","剩":"ㄕㄥˋ","入":"ㄖㄨˋ","答":"ㄉㄚˊ","錯":"ㄘㄨㄛˋ","示":"ㄕˋ","浪":"ㄌㄤˋ","務":"ㄨˋ","破":"ㄆㄛˋ","索":"ㄙㄨㄛˇ","按":"ㄢˋ","取":"ㄑㄩˇ","館":"ㄍㄨㄢˇ","獲":"ㄏㄨㄛˋ","聰":"ㄘㄨㄥ","煙":"ㄧㄢ","火":"ㄏㄨㄛˇ","慶":"ㄑㄧㄥˋ","祝":"ㄓㄨˋ","鎖":"ㄙㄨㄛˇ","未":"ㄨㄟˋ","傷":"ㄕㄤ","境":"ㄐㄧㄥˋ","咚":"ㄉㄨㄥ","六":"ㄌㄧㄡˋ","八":"ㄅㄚ","九":"ㄐㄧㄡˇ","婉":"ㄨㄢˇ","驟":"ㄗㄡˋ","伴":"ㄅㄢˋ","守":"ㄕㄡˇ","藍":"ㄌㄢˊ","粉":"ㄈㄣˇ","繪":"ㄏㄨㄟˋ","中":"ㄓㄨㄥ","囉":"ㄌㄨㄛ˙","啊":"ㄚ˙","哇":"ㄨㄚ","耶":"ㄧㄝ","益":"ㄧˋ","鳥":"ㄋㄧㄠˇ","樹":"ㄕㄨˋ","草":"ㄘㄠˇ","雨":"ㄩˇ","傘":"ㄙㄢˇ","她":"ㄊㄚ","被":"ㄅㄟˋ","外":"ㄨㄞˋ","左":"ㄗㄨㄛˇ","右":"ㄧㄡˋ","坐":"ㄗㄨㄛˋ","該":"ㄍㄞ","使":"ㄕˇ","各":"ㄍㄜˋ","另":"ㄌㄧㄥˋ","止":"ㄓˇ","退":"ㄊㄨㄟˋ","除":"ㄔㄨˊ","列":"ㄌㄧㄝˋ","組":"ㄗㄨˇ","減":"ㄐㄧㄢˇ","乘":"ㄔㄥˊ","餘":"ㄩˊ","額":"ㄜˊ","差":"ㄔㄚ","油":"ㄧㄡˊ","頁":"ㄧㄝˋ","冊":"ㄘㄜˋ","幸":"ㄒㄧㄥˋ","福":"ㄈㄨˊ","功":"ㄍㄨㄥ","勝":"ㄕㄥˋ","頒":"ㄅㄢ","屬":"ㄕㄨˇ","植":"ㄓˊ","擁":"ㄩㄥˇ","品":"ㄆㄧㄣˇ","格":"ㄍㄜˊ","價":"ㄐㄧㄚˋ","付":"ㄈㄨˋ","儲":"ㄔㄨˇ","蓄":"ㄒㄩˋ","預":"ㄩˋ","劃":"ㄏㄨㄚˋ","蠟":"ㄌㄚˋ","瓶":"ㄆㄧㄥˊ","蓋":"ㄍㄞˋ","善":"ㄕㄢˋ","良":"ㄌㄧㄤˊ","咒":"ㄓㄡˋ","語":"ㄩˇ","秘":"ㄇㄧˋ","妙":"ㄇㄧㄠˋ","辨":"ㄅㄧㄢˋ","乾":"ㄍㄢ","飽":"ㄅㄠˇ","苗":"ㄇㄧㄠˊ","迎":"ㄧㄥˊ","盛":"ㄕㄥˋ","並":"ㄅㄧㄥˋ","既":"ㄐㄧˋ","冷":"ㄌㄥˇ","省":"ㄕㄥˇ","糕":"ㄍㄠ","吵":"ㄔㄠˇ"};
+    const WORD_OVERRIDES = {"媽媽":["ㄇㄚ","ㄇㄚ˙"],"尾巴":["ㄨㄟˇ","ㄅㄚ˙"],"下巴":["ㄒㄧㄚˋ","ㄅㄚ˙"],"一下":["ㄧ","ㄒㄧㄚˋ"],"樣子":["ㄧㄤˋ","ㄗ˙"],"種子":["ㄓㄨㄥˇ","ㄗ˙"],"種下":["ㄓㄨㄥˋ","ㄒㄧㄚˋ"],"謝謝":["ㄒㄧㄝˋ","ㄒㄧㄝ˙"],"相片":["ㄒㄧㄤˋ","ㄆㄧㄢˋ"],"養分":["ㄧㄤˇ","ㄈㄣˋ"],"長大":["ㄓㄤˇ","ㄉㄚˋ"],"親子":["ㄑㄧㄣ","ㄗˇ"],"休息":["ㄒㄧㄡ","ㄒㄧˊ"],"舒服":["ㄕㄨ","ㄈㄨˊ"],"貓咪":["ㄇㄠ","ㄇㄧ"],"爸爸":["ㄅㄚˋ","ㄅㄚ˙"],"著急":["ㄓㄠˊ","ㄐㄧˊ"],"還給":["ㄏㄨㄢˊ","ㄍㄟˇ"],"還回去":["ㄏㄨㄢˊ","ㄏㄨㄟˊ","ㄑㄩˋ"],"好奇":["ㄏㄠˋ","ㄑㄧˊ"],"意思":["ㄧˋ","ㄙ˙"],"袋子":["ㄉㄞˋ","ㄗ˙"],"句子":["ㄐㄩˋ","ㄗ˙"],"商量":["ㄕㄤ","ㄌㄧㄤˊ"],"操場":["ㄘㄠ","ㄔㄤˇ"],"微風":["ㄨㄟˊ","ㄈㄥ"],"力量":["ㄌㄧˋ","ㄌㄧㄤˋ"],"分享":["ㄈㄣ","ㄒㄧㄤˇ"],"分配":["ㄈㄣ","ㄆㄟˋ"],"相信":["ㄒㄧㄤ","ㄒㄧㄣˋ"],"思考":["ㄙ","ㄎㄠˇ"],"罐子":["ㄍㄨㄢˋ","ㄗ˙"],"星期":["ㄒㄧㄥ","ㄑㄧˊ"],"玻璃":["ㄅㄛ","ㄌㄧˊ"],"拇指":["ㄇㄨˇ","ㄓˇ"],"仔細":["ㄗˇ","ㄒㄧˋ"],"忽然":["ㄏㄨ","ㄖㄢˊ"],"突然":["ㄊㄨˊ","ㄖㄢˊ"],"阿嬤":["ㄚ","ㄇㄚˋ"],"便宜":["ㄆㄧㄢˊ","ㄧˊ"],"便利":["ㄅㄧㄢˋ","ㄌㄧˋ"],"散步":["ㄙㄢˋ","ㄅㄨˋ"],"旅行":["ㄌㄩˇ","ㄒㄧㄥˊ"],"回應":["ㄏㄨㄟˊ","ㄧㄥˋ"],"橡皮":["ㄒㄧㄤˋ","ㄆㄧˊ"],"筆記":["ㄅㄧˇ","ㄐㄧˋ"],"記錄":["ㄐㄧˋ","ㄌㄨˋ"],"計畫":["ㄐㄧˋ","ㄏㄨㄚˋ"],"清楚":["ㄑㄧㄥ","ㄔㄨˇ"],"一清二楚":["ㄧ","ㄑㄧㄥ","ㄦˋ","ㄔㄨˇ"],"暖呼呼":["ㄋㄨㄢˇ","ㄏㄨ","ㄏㄨ"],"關係":["ㄍㄨㄢ","ㄒㄧ˙"],"重新":["ㄔㄨㄥˊ","ㄒㄧㄣ"],"貴重":["ㄍㄨㄟˋ","ㄓㄨㄥˋ"],"重要":["ㄓㄨㄥˋ","ㄧㄠˋ"],"種向日葵":["ㄓㄨㄥˋ","ㄒㄧㄤˋ","ㄖˋ","ㄎㄨㄟˊ"],"種花":["ㄓㄨㄥˋ","ㄏㄨㄚ"],"獲得":["ㄏㄨㄛˋ","ㄉㄜˊ"],"記得":["ㄐㄧˋ","ㄉㄜ˙"],"數一數":["ㄕㄨˇ","ㄧ","ㄕㄨˇ"],"長出":["ㄓㄤˇ","ㄔㄨ"],"長高":["ㄓㄤˇ","ㄍㄠ"],"應該":["ㄧㄥ","ㄍㄞ"],"回答":["ㄏㄨㄟˊ","ㄉㄚˊ"],"商店":["ㄕㄤ","ㄉㄧㄢˋ"],"還剩":["ㄏㄞˊ","ㄕㄥˋ"],"還有":["ㄏㄞˊ","ㄧㄡˇ"],"歸還":["ㄍㄨㄟ","ㄏㄨㄢˊ"],"結出":["ㄐㄧㄝ","ㄔㄨ"],"結帳":["ㄐㄧㄝˊ","ㄓㄤˋ"],"結果":["ㄐㄧㄝˊ","ㄍㄨㄛˇ"],"結束":["ㄐㄧㄝˊ","ㄕㄨˋ"],"分類":["ㄈㄣ","ㄌㄟˋ"],"加油":["ㄐㄧㄚ","ㄧㄡˊ"],"亮晶晶":["ㄌㄧㄤˋ","ㄐㄧㄥ","ㄐㄧㄥ"],"亮片":["ㄌㄧㄤˋ","ㄆㄧㄢˋ"],"閃亮亮":["ㄕㄢˇ","ㄌㄧㄤˋ","ㄌㄧㄤˋ"],"好朋友":["ㄏㄠˇ","ㄆㄥˊ","ㄧㄡˇ"],"好心情":["ㄏㄠˇ","ㄒㄧㄣ","ㄑㄧㄥˊ"],"沒關係":["ㄇㄟˊ","ㄍㄨㄢ","ㄒㄧ˙"],"星期日":["ㄒㄧㄥ","ㄑㄧˊ","ㄖˋ"],"星期二":["ㄒㄧㄥ","ㄑㄧˊ","ㄦˋ"],"小朋友":["ㄒㄧㄠˇ","ㄆㄥˊ","ㄧㄡˇ"],"大考驗":["ㄉㄚˋ","ㄎㄠˇ","ㄧㄢˋ"],"大挑戰":["ㄉㄚˋ","ㄊㄧㄠˇ","ㄓㄢˋ"],"挑戰":["ㄊㄧㄠˇ","ㄓㄢˋ"],"挑選":["ㄊㄧㄠ","ㄒㄩㄢˇ"],"省下":["ㄕㄥˇ","ㄒㄧㄚˋ"],"盛開":["ㄕㄥˋ","ㄎㄞ"],"乾乾的":["ㄍㄢ","ㄍㄢ","ㄉㄜ˙"],"蛋糕":["ㄉㄢˋ","ㄍㄠ"]};
 
     const PUNC_SET = new Set(["，", "。", "、", "！", "？", "：", "；", "「", "」", "『", "』", "（", "）", "…"]);
     const NO_LINE_START_PUNC = new Set(["，", "。", "、", "！", "？", "：", "；", "」", "』", "）", "…"]);
@@ -607,17 +637,35 @@
     }
 
     function renderTopBar() {
-      if (state.view === "shelf") {
+      const earnedCount = Object.keys(gameState.badges).length;
+      if (state.view === "shelf" || state.view === "games") {
+        const isGames = state.view === "games";
         topBarInner.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-amber-100 text-amber-800 text-lg shrink-0 shadow-sm">📚</span>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl ${isGames ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"} text-lg shrink-0 shadow-sm">${isGames ? "🎮" : "📚"}</span>
             <div class="min-w-0">
-              <div class="font-bold text-sm sm:text-base truncate">陽光小書房・台灣直式注音親子繪本館</div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">收錄 ${BOOKS.length} 本原創直式注音繪本＋家長實用小工具</div>
+              <div class="font-bold text-sm sm:text-base truncate">${isGames ? "陽光小遊戲樂園・邊玩邊複習繪本" : "陽光小書房・台灣直式注音親子繪本館"}</div>
+              <div class="text-xs text-[var(--muted-foreground)] truncate">${isGames ? `已完成 ${earnedCount} / 5 枚故事徽章・全介面台灣直式注音` : `收錄 ${BOOKS.length} 本全手繪水彩繪本＋5 款互動小遊戲`}</div>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            ${BOOKS.map(b => `<button type="button" onclick="openBook('${b.id}', 0)" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition cursor-pointer">${b.icon} ${b.title}</button>`).join("")}
+            <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-0.5" role="tablist">
+              <button type="button" onclick="goHome()" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${!isGames ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                📚 親子繪本館
+              </button>
+              <button type="button" onclick="openGamesHub()" class="px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer flex items-center gap-1 ${isGames ? "bg-emerald-600 text-white shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+                <span>🎮 小遊戲樂園</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[11px] ${isGames ? "bg-white/25 text-white" : "bg-amber-200/80 text-amber-950"}">${earnedCount}/5</span>
+              </button>
+            </div>
+            ${isGames ? `
+              <button type="button" onclick="toggleZhuyin()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition cursor-pointer">
+                注音：${state.showZhuyin ? "開" : "關"}
+              </button>
+              <button type="button" onclick="toggleGameSfx()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--card)] transition cursor-pointer">
+                ${gameState.sfxOn ? "🔔 音效開" : "🔕 音效關"}
+              </button>
+            ` : ""}
           </div>
         `;
         return;
@@ -732,14 +780,17 @@
                       </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-900/10">
-                      <button type="button" onclick="openBook('${book.id}', 0)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                    <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-amber-900/10">
+                      <button type="button" onclick="openBook('${book.id}', 0)" class="flex-1 min-w-[100px] px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
                         翻開閱讀 →
                       </button>
-                      <button type="button" onclick="openTheater('${book.id}', 0)" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
-                        🎬 看動畫
+                      <button type="button" onclick="openTheater('${book.id}', 0)" class="px-3 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                        🎬 動畫
                       </button>
-                      <button type="button" onclick="openBookAndPrint('${book.id}')" class="px-3 py-2.5 rounded-xl border border-amber-900/20 bg-white/80 hover:bg-white text-stone-800 text-sm font-medium transition cursor-pointer" title="列印成紙本小書">
+                      <button type="button" onclick="openGame('${book.id}')" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                        🎮 遊戲
+                      </button>
+                      <button type="button" onclick="openBookAndPrint('${book.id}')" class="px-2.5 py-2.5 rounded-xl border border-amber-900/20 bg-white/80 hover:bg-white text-stone-800 text-sm font-medium transition cursor-pointer" title="列印成紙本小書">
                         🖨️
                       </button>
                     </div>
@@ -868,7 +919,10 @@
               </div>
 
               ${!state.allPagesMode ? `
-                <div class="no-print pt-2 flex justify-center">
+                <div class="no-print pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                  <button type="button" onclick="openGame('${book.id}')" class="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+                    🎮 玩這本書的小遊戲 →
+                  </button>
                   <button type="button" onclick="goHome()" class="px-5 py-2.5 rounded-full border border-amber-900/20 bg-white/90 hover:bg-white text-stone-800 text-sm font-medium transition cursor-pointer">
                     ← 回到《陽光小書房》挑選另一本繪本
                   </button>
@@ -963,12 +1017,17 @@
 
     function render() {
       renderTopBar();
-      appStage.innerHTML = state.view === "shelf" ? renderShelfView() : renderReaderView();
+      if (state.view === "games") {
+        appStage.innerHTML = renderGamesView();
+      } else {
+        appStage.innerHTML = state.view === "shelf" ? renderShelfView() : renderReaderView();
+      }
     }
 
     // Global interactive actions
     window.goHome = function() {
       stopSpeech();
+      if (gameState.g3BreathTimer) { clearInterval(gameState.g3BreathTimer); gameState.g3BreathTimer = null; }
       state.view = "shelf";
       state.allPagesMode = false;
       render();
@@ -977,6 +1036,7 @@
 
     window.openBook = function(bookId, pageIdx = 0) {
       stopSpeech();
+      if (gameState.g3BreathTimer) { clearInterval(gameState.g3BreathTimer); gameState.g3BreathTimer = null; }
       state.view = "reader";
       state.bookId = bookId;
       state.pageIndex = pageIdx;
@@ -1634,6 +1694,9 @@
                     <button type="button" onclick="openGuideFromTheater()" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow transition cursor-pointer">
                       💬 親子共讀提問
                     </button>
+                    <button type="button" onclick="openGameFromTheater()" class="px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow transition cursor-pointer">
+                      🎮 玩這本書的小遊戲
+                    </button>
                     <button type="button" onclick="playNextBookInTheater()" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow transition cursor-pointer">
                       ⏭ 播下一本繪本
                     </button>
@@ -2099,6 +2162,1111 @@
       const nextBook = BOOKS[(idx + 1) % BOOKS.length];
       openTheater(nextBook.id, 0);
     };
+
+    window.openGameFromTheater = function() {
+      const bid = theater.bookId;
+      closeTheater();
+      openGame(bid);
+    };
+
+    // =========================================================================
+    // 6. SUNSHINE STORY MINI-GAME ARCADE (陽光小遊戲樂園：5 款繪本專屬小遊戲＋集章冊)
+    //    - 100% Taiwan right-side vertical Zhuyin + touch-friendly + cute SFX
+    // =========================================================================
+    const BADGE_STORAGE_KEY = "sunshine_kids_badges_v1";
+
+    function loadSavedBadges() {
+      try {
+        const raw = localStorage.getItem(BADGE_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch { return {}; }
+    }
+
+    function persistBadges(obj) {
+      try { localStorage.setItem(BADGE_STORAGE_KEY, JSON.stringify(obj)); } catch {}
+    }
+
+    const GAMES_META = [
+      {
+        id: "xiaoju",
+        bookTitle: "再見了，小橘",
+        title: "幫小橘種向日葵",
+        badgeName: "向日葵想念徽章",
+        icon: "🌻",
+        bookIcon: "🐱",
+        accent: "from-amber-100 to-yellow-50 border-amber-300",
+        btnClass: "bg-amber-600 hover:bg-amber-700",
+        summary: "幫陽臺小花盆澆水、曬太陽、說想念的話，種出金黃向日葵！"
+      },
+      {
+        id: "bestgift",
+        bookTitle: "最好的禮物不用錢",
+        title: "兩個圈圈大考驗",
+        badgeName: "友誼界線徽章",
+        icon: "✈️",
+        bookIcon: "✈️",
+        accent: "from-emerald-100 to-teal-50 border-emerald-300",
+        btnClass: "bg-emerald-600 hover:bg-emerald-700",
+        summary: "分辨哪些禮物可以收、哪些要禮貌拒絕，練習魔法句子！"
+      },
+      {
+        id: "allowance50",
+        bookTitle: "每週五十元的祕密魔法",
+        title: "五十元文具店大挑戰",
+        badgeName: "聰明選擇徽章",
+        icon: "🏪",
+        bookIcon: "🪙",
+        accent: "from-yellow-100 to-amber-50 border-yellow-300",
+        btnClass: "bg-yellow-600 hover:bg-yellow-700",
+        summary: "分辨需要和想要、停三秒忍住扭蛋，親手拿十元硬幣結帳！"
+      },
+      {
+        id: "threejars",
+        bookTitle: "三個小罐子的魔法",
+        title: "叮咚幫硬幣找家",
+        badgeName: "三罐魔法師徽章",
+        icon: "🏺",
+        bookIcon: "🏺",
+        accent: "from-sky-100 to-cyan-50 border-sky-300",
+        btnClass: "bg-sky-600 hover:bg-sky-700",
+        summary: "把五枚十元硬幣分進花用、夢想、分享三個玻璃罐完成任務！"
+      },
+      {
+        id: "notebook",
+        bookTitle: "小樂的零用錢筆記本",
+        title: "小小零用錢偵探",
+        badgeName: "記帳小偵探徽章",
+        icon: "🔍",
+        bookIcon: "📒",
+        accent: "from-rose-100 to-pink-50 border-rose-300",
+        btnClass: "bg-rose-600 hover:bg-rose-700",
+        summary: "貼上可愛圖畫貼紙、算算剩幾十元，找出不比較的好心情！"
+      }
+    ];
+
+    const gameState = {
+      activeGameId: null, // null = Hub, or one of GAMES_META ids
+      showCert: false,
+      sfxOn: true,
+      badges: loadSavedBadges(),
+      feedback: null,     // { ok: boolean, msg: string }
+      // Game 1: Sunflower
+      g1Stage: 0,         // 0..4 (4 = bloomed win!)
+      g1Fx: "",           // "water" | "sun" | "heart"
+      g1Saying: "",
+      // Game 2: Two Circles
+      g2Idx: 0,           // 0..5 cards, 6 = magic sentence, 7 = win
+      g2Sorted: { ok: [], no: [] },
+      // Game 3: 50-Yuan Shop
+      g3Phase: "classify", // "classify" | "gachapon" | "checkout" | "win"
+      g3Idx: 0,
+      g3Breath: 0,         // 0..3
+      g3BreathTimer: null,
+      g3TrayCoins: 0,      // 0..5
+      // Game 4: Three Jars
+      g4Phase: "sort",     // "sort" | "mission" | "dreamfill" | "win"
+      g4CoinsLeft: 5,
+      g4Jars: { spend: 0, dream: 0, share: 0 },
+      g4MissionIdx: 0,
+      g4DreamTotal: 80,    // 80 -> 90 -> 100!
+      // Game 5: Allowance Detective
+      g5Step: 0,           // 0..3 clues, 4 = win
+      g5Stickers: []
+    };
+
+    // --- Cute Web Audio Game Sound Effects (100% offline, gentle for 7yo ears) ---
+    function sfxCoin() {
+      if (!gameState.sfxOn) return;
+      playBellNote(1046.5, 0.35, 0.06, 0);
+      playBellNote(1567.98, 0.55, 0.055, 0.07);
+    }
+    function sfxGood() {
+      if (!gameState.sfxOn) return;
+      [523.25, 659.25, 783.99].forEach((f, i) => playBellNote(f, 0.5, 0.055, i * 0.08));
+    }
+    function sfxHint() {
+      if (!gameState.sfxOn) return;
+      playBellNote(392.0, 0.32, 0.045, 0);
+      playBellNote(349.23, 0.42, 0.045, 0.12);
+    }
+    function sfxSprout() {
+      if (!gameState.sfxOn) return;
+      [440, 554.37, 659.25, 880].forEach((f, i) => playBellNote(f, 0.65, 0.05, i * 0.085));
+    }
+    function sfxFanfare() {
+      if (!gameState.sfxOn) return;
+      [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) =>
+        playBellNote(f, i === 5 ? 1.4 : 0.45, 0.06, i * 0.11)
+      );
+    }
+
+    window.speakGameText = function(text) {
+      if (!("speechSynthesis" in window)) return;
+      refreshTwVoices();
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-TW";
+      u.rate = 0.88;
+      u.pitch = 1.05;
+      const picked = theater.voices.find(v => v.voiceURI === theater.selectedVoiceURI) || theater.voices[0];
+      if (picked) u.voice = picked;
+      window.speechSynthesis.speak(u);
+    };
+
+    function zySpan(text, sizePx = 22, extraClass = "") {
+      return `<span class="title-inline ${extraClass}" style="font-size:${sizePx}px;">${renderInlineZhuyin(text)}</span>`;
+    }
+
+    function earnBadge(gameId) {
+      const firstTime = !gameState.badges[gameId];
+      gameState.badges[gameId] = true;
+      persistBadges(gameState.badges);
+      sfxFanfare();
+      return firstTime;
+    }
+
+    function resetGameData(id) {
+      gameState.feedback = null;
+      if (gameState.g3BreathTimer) { clearInterval(gameState.g3BreathTimer); gameState.g3BreathTimer = null; }
+      if (id === "xiaoju") {
+        gameState.g1Stage = 0; gameState.g1Fx = ""; gameState.g1Saying = "";
+      } else if (id === "bestgift") {
+        gameState.g2Idx = 0; gameState.g2Sorted = { ok: [], no: [] };
+      } else if (id === "allowance50") {
+        gameState.g3Phase = "classify"; gameState.g3Idx = 0; gameState.g3Breath = 0; gameState.g3TrayCoins = 0;
+      } else if (id === "threejars") {
+        gameState.g4Phase = "sort"; gameState.g4CoinsLeft = 5;
+        gameState.g4Jars = { spend: 0, dream: 0, share: 0 };
+        gameState.g4MissionIdx = 0; gameState.g4DreamTotal = 80;
+      } else if (id === "notebook") {
+        gameState.g5Step = 0; gameState.g5Stickers = [];
+      }
+    }
+
+    window.openGamesHub = function() {
+      stopSpeech();
+      state.view = "games";
+      gameState.activeGameId = null;
+      gameState.showCert = false;
+      gameState.feedback = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.openGame = function(gameId) {
+      stopSpeech();
+      state.view = "games";
+      gameState.activeGameId = gameId;
+      gameState.showCert = false;
+      resetGameData(gameId);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.toggleGameSfx = function() {
+      gameState.sfxOn = !gameState.sfxOn;
+      render();
+    };
+
+    window.openCertificate = function() {
+      gameState.showCert = true;
+      gameState.activeGameId = null;
+      sfxFanfare();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.closeCertificate = function() {
+      gameState.showCert = false;
+      render();
+    };
+
+    // --- Shared Win Banner Helper ---
+    function renderGameWinCard(meta, congratsMsg, extraVisualHTML = "") {
+      const idx = GAMES_META.findIndex(g => g.id === meta.id);
+      const nextMeta = GAMES_META[(idx + 1) % GAMES_META.length];
+      const all5 = Object.keys(gameState.badges).length >= 5;
+      return `
+        <div class="rounded-3xl bg-gradient-to-b from-amber-50 to-white border-2 border-amber-300 p-5 sm:p-7 text-center space-y-4 anim-pop shadow-md">
+          <div class="text-5xl">${meta.icon} ✨ 🏅 ✨</div>
+          <div>${zySpan("恭喜你過關囉！", 30)}</div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-200/80 text-amber-950 border border-amber-400/60">
+            <span>🏅</span>
+            ${zySpan("獲得" + meta.badgeName, 20)}
+          </div>
+          <div class="max-w-xl mx-auto">${zySpan(congratsMsg, 21)}</div>
+          ${extraVisualHTML}
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+            <button type="button" onclick="openGame('${meta.id}')" class="px-5 py-2.5 rounded-2xl border border-amber-900/20 bg-white hover:bg-amber-50 text-stone-800 font-semibold text-sm cursor-pointer">
+              🔁 再玩一次
+            </button>
+            <button type="button" onclick="openGame('${nextMeta.id}')" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow cursor-pointer">
+              🎮 玩下一關：${nextMeta.title} →
+            </button>
+            ${all5 ? `
+              <button type="button" onclick="openCertificate()" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
+                🏆 領取陽光小達人獎狀！
+              </button>
+            ` : `
+              <button type="button" onclick="openGamesHub()" class="px-5 py-2.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow cursor-pointer">
+                🏅 回集章冊看徽章
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeedbackBox() {
+      if (!gameState.feedback) return "";
+      const ok = gameState.feedback.ok;
+      return `
+        <div class="rounded-2xl px-4 py-3 border ${ok ? "bg-emerald-50 border-emerald-300 text-emerald-950" : "bg-amber-50 border-amber-300 text-amber-950"} flex items-center justify-center gap-2.5 text-center anim-pop">
+          <span class="text-xl shrink-0">${ok ? "🌟" : "💛"}</span>
+          <div>${zySpan(gameState.feedback.msg, 20)}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // GAME 1: 🌱 幫小橘種向日葵 (《再見了，小橘》)
+    // =========================================================================
+    const G1_PROMPTS = [
+      { need: "water", prompt: "小晴種下了向日葵種子，泥土乾乾的，先幫它做什麼呢？", okMsg: "哇！種子喝飽水，冒出嫩綠的小芽了！" },
+      { need: "sun", prompt: "小嫩芽探出頭了！現在需要什麼才能長出葉子呢？", okMsg: "溫暖的陽光照在葉子上，小苗長高囉！" },
+      { need: "heart", prompt: "向日葵長出小花苞了！選一句溫柔的話送給小橘吧：", okMsg: "充滿愛的想念，讓花苞變得亮晶晶！" },
+      { need: "water", prompt: "花苞快開了！再幫它輕輕澆一次水，迎接陽光開花吧！", okMsg: "金黃色的向日葵盛開囉！小橘的愛一直在心裡！" }
+    ];
+
+    function renderSunflowerSVG(stage, fx) {
+      const pot = `<path d="M128,205 L192,205 L182,258 L138,258 Z" fill="#D97B48" stroke="#9E4F27" stroke-width="3"/>
+                   <rect x="120" y="192" width="80" height="16" rx="6" fill="#E68E5C" stroke="#9E4F27" stroke-width="3"/>
+                   <ellipse cx="160" cy="193" rx="34" ry="7" fill="#7A5236"/>`;
+      let plant = "";
+      if (stage === 0) {
+        plant = `<ellipse cx="160" cy="191" rx="7" ry="4.5" fill="#F2C14E" stroke="#8C5B1A" stroke-width="1.5"/>`;
+      } else if (stage === 1) {
+        plant = `<g class="anim-sway"><path d="M160,192 Q158,172 160,156" stroke="#5EA64C" stroke-width="5" fill="none" stroke-linecap="round"/>
+                 <ellipse cx="150" cy="156" rx="11" ry="6" transform="rotate(-25 150 156)" fill="#7DC966"/>
+                 <ellipse cx="170" cy="156" rx="11" ry="6" transform="rotate(25 170 156)" fill="#7DC966"/></g>`;
+      } else if (stage === 2) {
+        plant = `<g class="anim-sway"><path d="M160,192 Q155,152 160,118" stroke="#539842" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                 <ellipse cx="144" cy="162" rx="16" ry="8" transform="rotate(-22 144 162)" fill="#72BF5B"/>
+                 <ellipse cx="176" cy="146" rx="16" ry="8" transform="rotate(22 176 146)" fill="#72BF5B"/>
+                 <ellipse cx="146" cy="130" rx="14" ry="7" transform="rotate(-28 146 130)" fill="#8AD472"/>
+                 <ellipse cx="174" cy="126" rx="14" ry="7" transform="rotate(28 174 126)" fill="#8AD472"/></g>`;
+      } else if (stage === 3) {
+        plant = `<g class="anim-sway"><path d="M160,192 Q154,142 160,96" stroke="#4D8E3C" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+                 <ellipse cx="140" cy="158" rx="18" ry="9" transform="rotate(-20 140 158)" fill="#6CB855"/>
+                 <ellipse cx="180" cy="142" rx="18" ry="9" transform="rotate(20 180 142)" fill="#6CB855"/>
+                 <circle cx="160" cy="86" r="18" fill="#F9C74F" stroke="#D4941A" stroke-width="2.5"/>
+                 <path d="M144,86 Q160,104 176,86 Q160,96 144,86 Z" fill="#6CB855"/></g>`;
+      } else {
+        const petals = Array.from({ length: 12 }, (_, i) =>
+          `<ellipse cx="160" cy="48" rx="10" ry="22" fill="${i % 2 === 0 ? "#FFD13B" : "#F8B426"}" transform="rotate(${i * 30} 160 82)"/>`
+        ).join("");
+        plant = `<g class="anim-sway">
+                   <path d="M160,192 Q153,138 160,90" stroke="#488838" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+                   <ellipse cx="136" cy="156" rx="22" ry="10" transform="rotate(-22 136 156)" fill="#69B552"/>
+                   <ellipse cx="184" cy="142" rx="22" ry="10" transform="rotate(22 184 142)" fill="#69B552"/>
+                   ${petals}
+                   <circle cx="160" cy="82" r="21" fill="#8C5327" stroke="#6B3B16" stroke-width="2.5"/>
+                   <circle cx="153" cy="79" r="2.6" fill="#FFFDF8"/><circle cx="167" cy="79" r="2.6" fill="#FFFDF8"/>
+                   <path d="M153,88 Q160,94 167,88" stroke="#FFFDF8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                 </g>`;
+      }
+      const fxSvg = fx === "water"
+        ? `<g class="anim-float-up" fill="#5FA8D3"><circle cx="145" cy="128" r="6"/><circle cx="162" cy="116" r="5"/><circle cx="176" cy="132" r="6"/></g>`
+        : fx === "sun"
+          ? `<g class="anim-float-up"><circle cx="256" cy="46" r="24" fill="#FFD452"/><circle cx="256" cy="46" r="34" fill="#FFE899" opacity="0.45"/></g>`
+          : fx === "heart"
+            ? `<g class="anim-float-up" fill="#F28482"><text x="122" y="102" font-size="24">💛</text><text x="184" y="88" font-size="26">💗</text></g>`
+            : "";
+      return `
+        <svg viewBox="0 0 320 275" class="w-full max-w-[320px] h-auto mx-auto rounded-2xl bg-gradient-to-b from-sky-100 via-amber-50 to-amber-100 border border-amber-300/60 shadow-inner">
+          <circle cx="264" cy="44" r="22" fill="#FFE066" opacity="0.88"/>
+          <rect x="0" y="242" width="320" height="33" fill="#DFC39B"/>
+          ${plant}
+          ${pot}
+          ${fxSvg}
+        </svg>
+      `;
+    }
+
+    window.g1Action = function(act, saying = "") {
+      if (gameState.g1Stage >= 4) return;
+      const cur = G1_PROMPTS[gameState.g1Stage];
+      if (act === cur.need) {
+        gameState.g1Fx = act;
+        if (saying) gameState.g1Saying = saying;
+        gameState.g1Stage++;
+        gameState.feedback = { ok: true, msg: cur.okMsg };
+        if (gameState.g1Stage >= 4) {
+          earnBadge("xiaoju");
+        } else {
+          sfxSprout();
+        }
+      } else {
+        sfxHint();
+        const hint = cur.need === "water" ? "先試著點澆澆水，幫盆栽喝喝水喔！"
+          : cur.need === "sun" ? "先試著點曬太陽，讓陽光照亮小嫩芽喔！"
+          : "選一句想對小橘說的溫柔話吧！";
+        gameState.feedback = { ok: false, msg: hint };
+      }
+      render();
+    };
+
+    function renderGame1() {
+      const meta = GAMES_META[0];
+      const book1 = BOOKS.find(b => b.id === "xiaoju");
+      if (gameState.g1Stage >= 4) {
+        const postcard = `
+          <div class="max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-amber-300 bg-white p-2 shadow-sm space-y-2">
+            <img src="${book1.illustrations["8"]}" alt="小橘向日葵彩蛋卡" class="w-full h-auto rounded-xl" />
+            <div class="py-1">${zySpan(gameState.g1Saying || "小橘的愛會一直陪著我們！", 19)}</div>
+          </div>
+        `;
+        return renderGameWinCard(meta, "你用溫柔與照顧種出了向日葵，愛與回憶會永遠留在心裡！", postcard);
+      }
+      const cur = G1_PROMPTS[gameState.g1Stage];
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-stone-600">
+            <span>🌱 照顧進度：第 ${gameState.g1Stage + 1} / 4 步</span>
+            <button type="button" onclick="speakGameText('${cur.prompt}')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+          </div>
+
+          <div class="text-center">${zySpan(cur.prompt, 23)}</div>
+
+          ${renderSunflowerSVG(gameState.g1Stage, gameState.g1Fx)}
+
+          ${renderFeedbackBox()}
+
+          ${cur.need === "heart" ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+              <button type="button" onclick="g1Action('heart','謝謝小橘一直陪著我！')" class="p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 transition cursor-pointer shadow-sm">
+                <div class="text-2xl mb-1">💛</div>
+                ${zySpan("謝謝小橘一直陪著我！", 20)}
+              </button>
+              <button type="button" onclick="g1Action('heart','我永遠記得你的呼嚕聲！')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 transition cursor-pointer shadow-sm">
+                <div class="text-2xl mb-1">🐱</div>
+                ${zySpan("我永遠記得你的呼嚕聲！", 20)}
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-3 gap-2.5 max-w-xl mx-auto">
+              <button type="button" onclick="g1Action('water')" class="p-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 flex flex-col items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <span class="text-3xl">💧</span>
+                ${zySpan("澆澆水", 20)}
+              </button>
+              <button type="button" onclick="g1Action('sun')" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 flex flex-col items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <span class="text-3xl">☀️</span>
+                ${zySpan("曬太陽", 20)}
+              </button>
+              <button type="button" onclick="g1Action('heart')" class="p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 flex flex-col items-center gap-1.5 transition cursor-pointer shadow-sm">
+                <span class="text-3xl">💛</span>
+                ${zySpan("說溫柔的話", 18)}
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // GAME 2: ✈️ 兩個圈圈大考驗 (《最好的禮物不用錢》)
+    // =========================================================================
+    const G2_CARDS = [
+      { icon: "✈️", label: "同學自己摺的紙飛機", ans: "ok", okMsg: "答對了！自己摺的紙飛機是滿滿心意，可以開心收下！" },
+      { icon: "💵", label: "同學送的一百元鈔票", ans: "no", okMsg: "答對了！錢是爸媽辛苦賺的，不能收同學的錢喔！" },
+      { icon: "💌", label: "同學自己畫的小卡片", ans: "ok", okMsg: "答對了！親手畫的卡片是最棒的友誼禮物！" },
+      { icon: "🎁", label: "全新很貴的鉛筆盒", ans: "no", okMsg: "答對了！貴重的物品要先禮貌謝謝並還給同學喔！" },
+      { icon: "⭐", label: "一張可愛的微笑貼紙", ans: "ok", okMsg: "答對了！一張小小的貼紙可以開心分享！" },
+      { icon: "🤖", label: "同學偷塞進書包的大玩具", ans: "no", okMsg: "答對了！貴重的玩具不能收，要勇敢告訴爸媽或老師！" }
+    ];
+
+    window.g2PickCircle = function(choice) {
+      const card = G2_CARDS[gameState.g2Idx];
+      if (!card) return;
+      if (choice === card.ans) {
+        sfxGood();
+        gameState.g2Sorted[choice].push(card.icon);
+        gameState.g2Idx++;
+        gameState.feedback = { ok: true, msg: card.okMsg };
+      } else {
+        sfxHint();
+        gameState.feedback = {
+          ok: false,
+          msg: card.ans === "no"
+            ? "再想一想喔！這個跟錢或貴重物品有關，對方爸媽會擔心呢！"
+            : "沒關係！這個不用花大錢，是同學滿滿的心意，可以收下喔！"
+        };
+      }
+      render();
+    };
+
+    window.g2PickSentence = function(isBest) {
+      if (isBest) {
+        gameState.g2Idx = 7;
+        gameState.feedback = { ok: true, msg: "太棒了！溫柔又有禮貌，還能守住好友誼！" };
+        earnBadge("bestgift");
+      } else {
+        sfxHint();
+        gameState.feedback = { ok: false, msg: "再試一次！選一句既禮貌又不會讓同學難過的魔法句子喔！" };
+      }
+      render();
+    };
+
+    function renderGame2() {
+      const meta = GAMES_META[1];
+      if (gameState.g2Idx >= 7) {
+        return renderGameWinCard(meta, "你已經學會看懂兩個圈圈，也記住最有禮貌的魔法句子囉！");
+      }
+      if (gameState.g2Idx === 6) {
+        const q = "最後一題！阿寶塞了一百元給你，怎麼說最有禮貌呢？";
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between text-xs text-stone-600">
+              <span>✨ 最終情境題（7 / 7）</span>
+              <button type="button" onclick="speakGameText('${q}')" class="px-3 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+            </div>
+            <div class="text-center">${zySpan(q, 23)}</div>
+            ${renderFeedbackBox()}
+            <div class="space-y-3 max-w-2xl mx-auto">
+              <button type="button" onclick="g2PickSentence(false)" class="w-full p-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-left transition cursor-pointer">
+                ${zySpan("先偷偷收進書包，不告訴媽媽。", 20, "!justify-start")}
+              </button>
+              <button type="button" onclick="g2PickSentence(true)" class="w-full p-4 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-emerald-300 text-left transition cursor-pointer shadow-sm">
+                ${zySpan("謝謝你！不過爸媽規定不能收錢，我們去操場玩紙飛機吧！", 20, "!justify-start")}
+              </button>
+              <button type="button" onclick="g2PickSentence(false)" class="w-full p-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-left transition cursor-pointer">
+                ${zySpan("生氣大聲說我不要跟你當朋友！", 20, "!justify-start")}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      const card = G2_CARDS[gameState.g2Idx];
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-stone-600">
+            <span>⭕ 禮物分類：第 ${gameState.g2Idx + 1} / 6 張卡片</span>
+            <button type="button" onclick="speakGameText('${card.label}，可以收下還是要禮貌拒絕呢？')" class="px-3 py-1.5 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+          </div>
+
+          <div class="max-w-md mx-auto rounded-3xl bg-white border-2 border-amber-300 p-6 text-center shadow-md space-y-2 anim-pop">
+            <div class="text-6xl">${card.icon}</div>
+            <div>${zySpan(card.label, 24)}</div>
+          </div>
+
+          ${renderFeedbackBox()}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto">
+            <button type="button" onclick="g2PickCircle('ok')" class="p-5 rounded-3xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-400 flex flex-col items-center gap-2 transition cursor-pointer shadow-sm">
+              <span class="text-3xl">⭕</span>
+              ${zySpan("可以開心收下", 22)}
+              <div class="text-lg min-h-[26px]">${gameState.g2Sorted.ok.join(" ")}</div>
+            </button>
+            <button type="button" onclick="g2PickCircle('no')" class="p-5 rounded-3xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 flex flex-col items-center gap-2 transition cursor-pointer shadow-sm">
+              <span class="text-3xl">🛡️</span>
+              ${zySpan("禮貌謝謝不能收", 22)}
+              <div class="text-lg min-h-[26px]">${gameState.g2Sorted.no.join(" ")}</div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // GAME 3: 🏪 五十元文具店大挑戰 (《每週五十元的祕密魔法》)
+    // =========================================================================
+    const G3_ITEMS = [
+      { icon: "✏️", name: "上課要用的鉛筆", price: "二十元", ans: "need", okMsg: "答對了！上課寫字一定要用鉛筆，這是需要！" },
+      { icon: "🧸", name: "閃亮亮可愛扭蛋", price: "三十元", ans: "want", okMsg: "答對了！扭蛋沒有也能生活，這是想要喔！" },
+      { icon: "🧽", name: "寫錯字要用的橡皮擦", price: "十元", ans: "need", okMsg: "答對了！寫功課很常需要橡皮擦！" },
+      { icon: "✨", name: "貼滿亮片的貼紙本", price: "五十元", ans: "want", okMsg: "答對了！貼紙本很漂亮，是想要的東西喔！" }
+    ];
+
+    window.g3Classify = function(choice) {
+      const item = G3_ITEMS[gameState.g3Idx];
+      if (choice === item.ans) {
+        sfxGood();
+        gameState.feedback = { ok: true, msg: item.okMsg };
+        gameState.g3Idx++;
+        if (gameState.g3Idx >= G3_ITEMS.length) {
+          gameState.g3Phase = "gachapon";
+          gameState.g3Breath = 0;
+        }
+      } else {
+        sfxHint();
+        gameState.feedback = {
+          ok: false,
+          msg: item.ans === "need" ? "想一想喔！上課沒有它會很不方便，所以它是需要喔！" : "想一想喔！沒有它也能開心生活，所以它是想要喔！"
+        };
+      }
+      render();
+    };
+
+    window.g3StartBreath = function() {
+      if (gameState.g3BreathTimer || gameState.g3Breath >= 3) return;
+      gameState.g3Breath = 1;
+      playBellNote(523.25, 0.7, 0.05, 0);
+      render();
+      gameState.g3BreathTimer = setInterval(() => {
+        gameState.g3Breath++;
+        playBellNote(gameState.g3Breath === 2 ? 659.25 : 783.99, 0.7, 0.055, 0);
+        if (gameState.g3Breath >= 3) {
+          clearInterval(gameState.g3BreathTimer);
+          gameState.g3BreathTimer = null;
+          gameState.feedback = { ok: true, msg: "呼，冷靜下來了！現在決定要扭蛋還是存錢吧！" };
+        }
+        render();
+      }, 950);
+    };
+
+    window.g3ChooseGachapon = function(saveIt) {
+      if (saveIt) {
+        sfxGood();
+        gameState.g3Phase = "checkout";
+        gameState.g3TrayCoins = 0;
+        gameState.feedback = { ok: true, msg: "太厲害了！忍住衝動，省下三十元！現在來幫文具結帳吧！" };
+      } else {
+        sfxHint();
+        gameState.feedback = { ok: false, msg: "如果扭蛋花掉三十元，就不夠買鉛筆和橡皮擦囉！再想一想！" };
+      }
+      render();
+    };
+
+    window.g3TapCoin = function(delta) {
+      const next = Math.max(0, Math.min(5, gameState.g3TrayCoins + delta));
+      if (next !== gameState.g3TrayCoins) {
+        gameState.g3TrayCoins = next;
+        sfxCoin();
+        gameState.feedback = null;
+        render();
+      }
+    };
+
+    window.g3Checkout = function() {
+      if (gameState.g3TrayCoins === 3) {
+        gameState.g3Phase = "win";
+        gameState.feedback = { ok: true, msg: "剛剛好三十元！還剩下兩枚十元可以存進夢想罐喔！" };
+        earnBadge("allowance50");
+      } else if (gameState.g3TrayCoins < 3) {
+        sfxHint();
+        gameState.feedback = { ok: false, msg: "還不夠喔！二十元加十元一共是三十元，需要三枚十元硬幣！" };
+      } else {
+        sfxHint();
+        gameState.feedback = { ok: false, msg: "多放了一點點！點結帳盤上的硬幣可以拿回來，三十元是三枚喔！" };
+      }
+      render();
+    };
+
+    function renderGame3() {
+      const meta = GAMES_META[2];
+      if (gameState.g3Phase === "win") {
+        return renderGameWinCard(meta, "你學會分辨需要和想要、停三秒冷靜思考，還自己算對了三十元結帳！");
+      }
+      if (gameState.g3Phase === "classify") {
+        const item = G3_ITEMS[gameState.g3Idx];
+        return `
+          <div class="space-y-5">
+            <div class="flex items-center justify-between text-xs text-stone-600">
+              <span>🏪 第一關：需要還是想要（${gameState.g3Idx + 1} / 4）</span>
+              <button type="button" onclick="speakGameText('${item.name}，${item.price}，這是需要還是想要呢？')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+            </div>
+            <div class="max-w-md mx-auto rounded-3xl bg-white border-2 border-amber-300 p-6 text-center shadow-md space-y-2 anim-pop">
+              <div class="text-6xl">${item.icon}</div>
+              <div>${zySpan(item.name, 24)}</div>
+              <div class="inline-block px-3.5 py-1 rounded-full bg-yellow-100 text-amber-900 border border-yellow-300">${zySpan(item.price, 19)}</div>
+            </div>
+            ${renderFeedbackBox()}
+            <div class="grid grid-cols-2 gap-3.5 max-w-xl mx-auto">
+              <button type="button" onclick="g3Classify('need')" class="p-5 rounded-3xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-400 flex flex-col items-center gap-1.5 cursor-pointer shadow-sm">
+                <span class="text-3xl">⭐</span>
+                ${zySpan("需要", 24)}
+              </button>
+              <button type="button" onclick="g3Classify('want')" class="p-5 rounded-3xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 flex flex-col items-center gap-1.5 cursor-pointer shadow-sm">
+                <span class="text-3xl">✨</span>
+                ${zySpan("想要", 24)}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      if (gameState.g3Phase === "gachapon") {
+        const q = "文具店門口有閃亮亮的扭蛋機！先按停三秒深呼吸再決定吧！";
+        return `
+          <div class="space-y-5 text-center">
+            <div class="flex items-center justify-between text-xs text-stone-600">
+              <span>🧘 第二關：停三秒冷靜小考驗</span>
+              <button type="button" onclick="speakGameText('${q}')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+            </div>
+            <div>${zySpan(q, 22)}</div>
+            <div class="max-w-sm mx-auto rounded-3xl bg-gradient-to-b from-rose-50 to-amber-50 border-2 border-amber-300 p-6 space-y-4">
+              <div class="text-6xl">🎰</div>
+              ${gameState.g3Breath < 3 ? `
+                <button type="button" onclick="g3StartBreath()" class="w-full py-4 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg cursor-pointer ${gameState.g3Breath > 0 ? "anim-breathe" : ""}">
+                  ${gameState.g3Breath === 0 ? "🧘 點這裡停三秒深呼吸" : `深呼吸數到三… ${gameState.g3Breath} 秒`}
+                </button>
+              ` : `
+                <div class="space-y-2.5">
+                  <button type="button" onclick="g3ChooseGachapon(true)" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow cursor-pointer">
+                    🌈 先忍住！留著買文具和存夢想！
+                  </button>
+                  <button type="button" onclick="g3ChooseGachapon(false)" class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-rose-50 border border-rose-300 text-stone-700 font-medium cursor-pointer">
+                    現在就花三十元扭一顆
+                  </button>
+                </div>
+              `}
+            </div>
+            ${renderFeedbackBox()}
+          </div>
+        `;
+      }
+      // Checkout phase
+      const walletCoins = 5 - gameState.g3TrayCoins;
+      const q = "結帳囉！鉛筆二十元加橡皮擦十元，請把剛好的十元硬幣放進結帳盤：";
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-stone-600">
+            <span>🪙 第三關：十元硬幣結帳實戰</span>
+            <button type="button" onclick="speakGameText('${q}')" class="px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+          </div>
+          <div class="text-center">${zySpan(q, 21)}</div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+            <!-- Purse -->
+            <div class="rounded-3xl bg-amber-50 border-2 border-amber-300 p-4 text-center space-y-3">
+              <div class="font-bold text-amber-950 text-sm">👛 我的錢包（剩下 ${walletCoins * 10} 元）</div>
+              <div class="flex flex-wrap items-center justify-center gap-2 min-h-[68px]">
+                ${Array.from({ length: walletCoins }, () => `
+                  <button type="button" onclick="g3TapCoin(1)" class="w-14 h-14 rounded-full bg-gradient-to-b from-slate-100 to-slate-300 border-2 border-slate-400 shadow font-bold text-slate-800 hover:scale-105 transition cursor-pointer flex items-center justify-center">
+                    10元
+                  </button>
+                `).join("") || `<span class="text-xs text-stone-400">硬幣都拿出來囉</span>`}
+              </div>
+              <div class="text-xs text-stone-600">👆 點硬幣放到結帳盤</div>
+            </div>
+
+            <!-- Checkout Tray -->
+            <div class="rounded-3xl bg-white border-2 border-emerald-400 p-4 text-center space-y-3">
+              <div class="font-bold text-emerald-950 text-sm">🛒 結帳盤（已放 ${gameState.g3TrayCoins * 10} 元）</div>
+              <div class="flex flex-wrap items-center justify-center gap-2 min-h-[68px]">
+                ${Array.from({ length: gameState.g3TrayCoins }, () => `
+                  <button type="button" onclick="g3TapCoin(-1)" class="w-14 h-14 rounded-full bg-gradient-to-b from-yellow-200 to-amber-400 border-2 border-amber-600 shadow font-bold text-amber-950 hover:scale-105 transition cursor-pointer anim-coin-drop flex items-center justify-center">
+                    10元
+                  </button>
+                `).join("") || `<span class="text-xs text-stone-400">點左邊硬幣放進來</span>`}
+              </div>
+              <div class="text-xs text-stone-600">👆 點盤中硬幣可放回錢包</div>
+            </div>
+          </div>
+
+          ${renderFeedbackBox()}
+
+          <div class="text-center">
+            <button type="button" onclick="g3Checkout()" class="px-8 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md cursor-pointer">
+              ✅ 確認結帳（付 ${gameState.g3TrayCoins * 10} 元）
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // GAME 4: 🏺 叮咚！幫硬幣找家 (《三個小罐子的魔法》)
+    // =========================================================================
+    const G4_MISSIONS = [
+      { prompt: "在文具店看到喜歡的恐龍橡皮擦，應該打開哪一個罐子？", ans: "spend", okMsg: "答對了！日常想買的小東西，用花用罐付錢！" },
+      { prompt: "在便利商店看到流浪貓狗愛心箱，應該打開哪一個罐子？", ans: "share", okMsg: "答對了！用分享罐幫助小動物，心裡暖呼呼！" },
+      { prompt: "想要慢慢存到一百元買心愛的故事繪本，要存進哪一個罐子？", ans: "dream", okMsg: "答對了！夢想罐陪你一起耐心存錢！" }
+    ];
+
+    window.g4DropToJar = function(jarKey) {
+      if (gameState.g4Phase === "sort") {
+        if (gameState.g4CoinsLeft <= 0) return;
+        gameState.g4Jars[jarKey]++;
+        gameState.g4CoinsLeft--;
+        sfxCoin();
+        gameState.feedback = null;
+        if (gameState.g4CoinsLeft === 0) {
+          const j = gameState.g4Jars;
+          if (j.spend > 0 && j.dream > 0 && j.share > 0) {
+            sfxGood();
+            gameState.g4Phase = "mission";
+            gameState.g4MissionIdx = 0;
+            gameState.feedback = { ok: true, msg: "太棒了！三個小罐子都分到硬幣囉！接下來挑戰生活小任務！" };
+          } else {
+            sfxHint();
+            gameState.feedback = { ok: false, msg: "有一個罐子還是空的喔！點下方重新分配，讓三個罐子都有硬幣吧！" };
+          }
+        }
+        render();
+      } else if (gameState.g4Phase === "mission") {
+        const m = G4_MISSIONS[gameState.g4MissionIdx];
+        if (jarKey === m.ans) {
+          sfxGood();
+          gameState.feedback = { ok: true, msg: m.okMsg };
+          gameState.g4MissionIdx++;
+          if (gameState.g4MissionIdx >= G4_MISSIONS.length) {
+            gameState.g4Phase = "dreamfill";
+            gameState.g4DreamTotal = 80;
+          }
+        } else {
+          sfxHint();
+          gameState.feedback = { ok: false, msg: "再想想看喔！三個罐子各有不同的任務，再點一次試試！" };
+        }
+        render();
+      }
+    };
+
+    window.g4ResetSort = function() {
+      gameState.g4CoinsLeft = 5;
+      gameState.g4Jars = { spend: 0, dream: 0, share: 0 };
+      gameState.feedback = null;
+      render();
+    };
+
+    window.g4AddDreamCoin = function() {
+      gameState.g4DreamTotal += 10;
+      sfxCoin();
+      if (gameState.g4DreamTotal >= 100) {
+        gameState.g4Phase = "win";
+        gameState.feedback = { ok: true, msg: "叮咚！夢想罐存滿一百元囉！" };
+        earnBadge("threejars");
+      } else {
+        gameState.feedback = { ok: true, msg: "已經九十元了！再投最後一枚就滿一百元囉！" };
+      }
+      render();
+    };
+
+    function renderJarCard(key, emoji, title, count, borderCls, bgCls, clickable) {
+      const coinsHtml = Array.from({ length: count }, () =>
+        `<div class="w-11 h-3 rounded-full bg-gradient-to-r from-slate-200 via-white to-slate-300 border border-slate-400 anim-coin-drop mx-auto"></div>`
+      ).join("");
+      return `
+        <button type="button" ${clickable ? `onclick="g4DropToJar('${key}')"` : "disabled"}
+          class="rounded-3xl ${bgCls} border-2 ${borderCls} p-4 flex flex-col items-center justify-between gap-2 transition hover:scale-[1.03] cursor-pointer shadow-sm">
+          <div class="text-center">
+            <div class="text-2xl">${emoji}</div>
+            ${zySpan(title, 20)}
+          </div>
+          <div class="w-24 h-28 rounded-2xl bg-white/80 border-2 border-slate-300 flex flex-col-reverse items-center justify-start p-2 gap-1 shadow-inner relative">
+            <div class="absolute -top-2.5 w-16 h-3 rounded-t-lg bg-amber-300/90 border border-amber-500"></div>
+            ${coinsHtml || `<span class="text-xs text-stone-400 my-auto">空空的</span>`}
+          </div>
+          <div class="text-sm font-bold text-stone-800">${count * 10} 元</div>
+        </button>
+      `;
+    }
+
+    function renderGame4() {
+      const meta = GAMES_META[3];
+      if (gameState.g4Phase === "win") {
+        return renderGameWinCard(meta, "你已經是超厲害的三罐魔法師，懂得花用、存夢想，也會溫暖分享！");
+      }
+      if (gameState.g4Phase === "dreamfill") {
+        const q = "最後一步！彩虹夢想罐已經有八十元，點下面把最後兩枚十元投進去吧！";
+        return `
+          <div class="space-y-5 text-center">
+            <div class="flex items-center justify-between text-xs text-stone-600">
+              <span>🌈 第三關：存滿夢想罐！</span>
+              <button type="button" onclick="speakGameText('${q}')" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+            </div>
+            <div>${zySpan(q, 22)}</div>
+            <div class="max-w-xs mx-auto rounded-3xl bg-gradient-to-b from-sky-50 to-amber-50 border-2 border-sky-300 p-6 space-y-4">
+              <div class="text-4xl">🌈 🏺 ✨</div>
+              <div class="text-2xl font-extrabold text-amber-900">目前：${gameState.g4DreamTotal} / 100 元</div>
+              <div class="w-full h-4 rounded-full bg-white border border-sky-300 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400 transition-all duration-300" style="width:${gameState.g4DreamTotal}%"></div>
+              </div>
+              <button type="button" onclick="g4AddDreamCoin()" class="w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-md cursor-pointer">
+                🪙 叮咚！投進一枚十元硬幣
+              </button>
+            </div>
+            ${renderFeedbackBox()}
+          </div>
+        `;
+      }
+      const isSort = gameState.g4Phase === "sort";
+      const curPrompt = isSort
+        ? "星期日領了五枚十元硬幣！點下面的玻璃罐，讓三個罐子都分到硬幣吧："
+        : G4_MISSIONS[gameState.g4MissionIdx].prompt;
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-stone-600">
+            <span>${isSort ? `🪙 第一關：分配五十元（還剩 ${gameState.g4CoinsLeft} 枚）` : `🏺 第二關：生活任務（${gameState.g4MissionIdx + 1} / 3）`}</span>
+            <button type="button" onclick="speakGameText('${curPrompt}')" class="px-3 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+          </div>
+          <div class="text-center">${zySpan(curPrompt, 22)}</div>
+
+          ${isSort ? `
+            <div class="flex items-center justify-center gap-2 min-h-[54px]">
+              ${Array.from({ length: gameState.g4CoinsLeft }, () =>
+                `<div class="w-12 h-12 rounded-full bg-gradient-to-b from-yellow-200 to-amber-400 border-2 border-amber-600 shadow font-bold text-amber-950 text-xs flex items-center justify-center">10元</div>`
+              ).join("")}
+            </div>
+          ` : ""}
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl mx-auto">
+            ${renderJarCard("spend", "⭐", "花用罐", gameState.g4Jars.spend, "border-amber-400", "bg-amber-50", true)}
+            ${renderJarCard("dream", "🌈", "夢想罐", gameState.g4Jars.dream, "border-sky-400", "bg-sky-50", true)}
+            ${renderJarCard("share", "💗", "分享罐", gameState.g4Jars.share, "border-rose-400", "bg-rose-50", true)}
+          </div>
+
+          ${renderFeedbackBox()}
+
+          ${isSort && gameState.g4CoinsLeft === 0 ? `
+            <div class="text-center">
+              <button type="button" onclick="g4ResetSort()" class="px-5 py-2 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm cursor-pointer">
+                🔄 重新分配五枚硬幣
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // GAME 5: 🔍 小小零用錢偵探 (《小樂的零用錢筆記本》)
+    // =========================================================================
+    const G5_CLUES = [
+      {
+        prompt: "線索一：星期日媽媽發給小樂五十元，筆記本要貼哪張圖畫貼紙？",
+        options: [
+          { icon: "🌞🪙", label: "大金幣貼紙", ok: true, sticker: "🌞 領五十元", msg: "破案！畫一顆亮晶晶大金幣，一眼就知道領了五十元！" },
+          { icon: "🎈", label: "氣球貼紙", ok: false, msg: "再想一想喔！哪一張貼紙一看就知道領了零用錢？" },
+          { icon: "☔", label: "雨傘貼紙", ok: false, msg: "雨傘代表下雨天，找找看代表領錢的金幣貼紙吧！" }
+        ]
+      },
+      {
+        prompt: "線索二：星期二小樂買了一支二十元鉛筆，要在右頁貼哪張貼紙？",
+        options: [
+          { icon: "🍰", label: "蛋糕貼紙", ok: false, msg: "小樂今天買的是文具不是蛋糕喔，再找找看！" },
+          { icon: "✏️🪙🪙", label: "鉛筆與兩枚十元", ok: true, sticker: "✏️ 花二十元", msg: "太聰明了！畫鉛筆和兩枚十元，不用寫很多字也能記清楚！" },
+          { icon: "⚽", label: "足球貼紙", ok: false, msg: "足球是操場玩的，找找看鉛筆和兩枚十元喔！" }
+        ]
+      },
+      {
+        prompt: "線索三：領了五十元，買鉛筆花掉二十元，小樂還剩幾十元呢？",
+        options: [
+          { icon: "🪙", label: "十元", ok: false, msg: "數一數看！五枚十元拿走兩枚，還剩幾枚十元呢？" },
+          { icon: "🪙🪙", label: "二十元", ok: false, msg: "差一點點！五減二等於三，是三枚十元喔！" },
+          { icon: "🪙🪙🪙", label: "三十元", ok: true, sticker: "🌈 存三十元", msg: "答對了！五十減二十等於三十元，全部存進夢想罐！" }
+        ]
+      },
+      {
+        prompt: "線索四：同學炫耀零用錢想請喝飲料，小樂怎麼說最有自信？",
+        options: [
+          { icon: "💧⚽", label: "我有帶水壺！我們一起去操場打球吧！", ok: true, sticker: "⭐ 自信金星星", msg: "超棒的回答！不比較、不炫耀，自己就能管理好零用錢！" },
+          { icon: "😢", label: "好羨慕喔，回家吵著跟媽媽多要錢。", ok: false, msg: "每個家庭的規則不一樣喔，選一個開心又有自信的回答吧！" }
+        ]
+      }
+    ];
+
+    window.g5PickOption = function(optIdx) {
+      const clue = G5_CLUES[gameState.g5Step];
+      const opt = clue.options[optIdx];
+      if (opt.ok) {
+        gameState.g5Stickers.push(opt.sticker);
+        gameState.feedback = { ok: true, msg: opt.msg };
+        gameState.g5Step++;
+        if (gameState.g5Step >= G5_CLUES.length) {
+          earnBadge("notebook");
+        } else {
+          sfxGood();
+        }
+      } else {
+        sfxHint();
+        gameState.feedback = { ok: false, msg: opt.msg };
+      }
+      render();
+    };
+
+    function renderGame5() {
+      const meta = GAMES_META[4];
+      if (gameState.g5Step >= G5_CLUES.length) {
+        const nbSummary = `
+          <div class="max-w-md mx-auto rounded-2xl bg-amber-50 border-2 border-rose-300 p-4 flex flex-wrap justify-center gap-2">
+            ${gameState.g5Stickers.map(s => `<span class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-sm font-semibold text-stone-800 shadow-sm">${s}</span>`).join("")}
+          </div>
+        `;
+        return renderGameWinCard(meta, "你幫小樂完成了超可愛的圖畫記帳本，還學會不比較、不炫耀！", nbSummary);
+      }
+      const clue = G5_CLUES[gameState.g5Step];
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between text-xs text-stone-600">
+            <span>🔍 偵探破案：第 ${gameState.g5Step + 1} / 4 個線索</span>
+            <button type="button" onclick="speakGameText('${clue.prompt}')" class="px-3 py-1.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-950 font-medium cursor-pointer">🔊 唸給我聽</button>
+          </div>
+
+          <!-- Open Mini Picture Notebook Progress -->
+          <div class="max-w-xl mx-auto rounded-3xl bg-white border-2 border-rose-300 p-4 shadow-inner">
+            <div class="text-xs font-bold text-rose-900 mb-2 text-center">📒 小樂的圖畫記帳本（已收集 ${gameState.g5Stickers.length} / 4 張貼紙）</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${[0, 1, 2, 3].map(i => {
+                const st = gameState.g5Stickers[i];
+                return `<div class="rounded-xl p-2 text-center text-xs font-semibold ${st ? "bg-amber-100 border border-amber-400 text-amber-950 anim-pop" : "bg-stone-50 border border-dashed border-stone-300 text-stone-400"}">${st || `貼紙 ${i + 1}`}</div>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="text-center">${zySpan(clue.prompt, 22)}</div>
+
+          ${renderFeedbackBox()}
+
+          <div class="grid grid-cols-1 sm:grid-cols-${clue.options.length === 2 ? "2" : "3"} gap-3 max-w-2xl mx-auto">
+            ${clue.options.map((opt, oi) => `
+              <button type="button" onclick="g5PickOption(${oi})" class="p-4 rounded-2xl bg-white hover:bg-rose-50 border-2 border-rose-200 hover:border-rose-400 flex flex-col items-center justify-center gap-2 text-center transition cursor-pointer shadow-sm">
+                <span class="text-3xl">${opt.icon}</span>
+                ${zySpan(opt.label, 20)}
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- Certificate View (🏅 陽光小達人獎狀) ---
+    function renderCertificateView() {
+      return `
+        <article class="book-paper rounded-3xl p-6 sm:p-10 text-center space-y-6 border-4 border-amber-400 relative overflow-hidden page-enter ${state.showZhuyin ? "" : "hide-zhuyin"}">
+          <div class="text-4xl">🎆 🏆 🎆</div>
+          <div>${zySpan("陽光小達人獎狀", 36)}</div>
+          <div class="max-w-xl mx-auto space-y-2">
+            <div>${zySpan("恭喜最棒的小朋友完成全部五個故事小遊戲！", 22)}</div>
+            <div>${zySpan("你學會了溫柔告別、守住界線、聰明用零用錢和開心分享！", 20)}</div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 py-3">
+            ${GAMES_META.map(g => `
+              <div class="px-4 py-3 rounded-2xl bg-amber-100/90 border-2 border-amber-400 flex flex-col items-center gap-1 shadow-sm anim-pop">
+                <span class="text-3xl">${g.icon}</span>
+                <span class="text-xs font-bold text-amber-950">${g.badgeName}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="window.print()" class="px-6 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow cursor-pointer">
+              🖨️ 列印收藏獎狀
+            </button>
+            <button type="button" onclick="closeCertificate()" class="px-5 py-2.5 rounded-full border border-amber-900/20 bg-white hover:bg-amber-50 text-stone-800 font-medium text-sm cursor-pointer">
+              ← 回到小遊戲樂園
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // --- Main Games View (Hub or Active Game) ---
+    function renderGamesView() {
+      const zyClass = state.showZhuyin ? "" : "hide-zhuyin";
+      if (gameState.showCert) return renderCertificateView();
+
+      if (gameState.activeGameId) {
+        const meta = GAMES_META.find(g => g.id === gameState.activeGameId) || GAMES_META[0];
+        let body = "";
+        if (meta.id === "xiaoju") body = renderGame1();
+        else if (meta.id === "bestgift") body = renderGame2();
+        else if (meta.id === "allowance50") body = renderGame3();
+        else if (meta.id === "threejars") body = renderGame4();
+        else body = renderGame5();
+
+        return `
+          <div class="space-y-4 page-enter ${zyClass}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="openGamesHub()" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:opacity-85 text-xs sm:text-sm font-semibold cursor-pointer">
+                ← 回小遊戲樂園
+              </button>
+              <button type="button" onclick="openBook('${meta.id}', 0)" class="px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:opacity-85 text-xs sm:text-sm font-medium cursor-pointer">
+                📖 複習繪本《${meta.bookTitle}》
+              </button>
+            </div>
+
+            <article class="book-paper rounded-3xl p-5 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-900/15">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-2xl">${meta.icon}</span>
+                  ${zySpan(meta.title, 26)}
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">
+                  搭配繪本《${meta.bookTitle}》
+                </span>
+              </div>
+              ${body}
+            </article>
+          </div>
+        `;
+      }
+
+      // Games Hub + 5-Badge Sticker Passport
+      const earnedCount = Object.keys(gameState.badges).length;
+      return `
+        <div class="space-y-7 page-enter ${zyClass}">
+          <!-- 5-Badge Passport Header -->
+          <section class="book-paper rounded-3xl p-5 sm:p-7 text-center space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300/60">
+              🎮 專為 7 歲孩子設計・邊玩邊複習 5 本繪本
+            </div>
+            <div>${zySpan("陽光小遊戲樂園", 34)}</div>
+
+            <!-- 5 Badges Ribbon -->
+            <div class="max-w-2xl mx-auto rounded-2xl bg-white/80 border border-amber-900/15 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-950">
+                <span>🏅 我的故事集章冊（已收集 ${earnedCount} / 5 枚徽章）</span>
+                ${earnedCount >= 5 ? `
+                  <button type="button" onclick="openCertificate()" class="px-3.5 py-1 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-bold shadow cursor-pointer">
+                    🏆 打開陽光小達人獎狀！
+                  </button>
+                ` : `<span class="text-stone-500 font-normal">集滿 5 枚徽章就能領獎狀喔！</span>`}
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                ${GAMES_META.map(g => {
+                  const got = !!gameState.badges[g.id];
+                  return `
+                    <button type="button" onclick="openGame('${g.id}')" class="rounded-2xl p-2.5 flex flex-col items-center gap-1 border-2 transition cursor-pointer ${got ? "bg-amber-100 border-amber-400 shadow-sm" : "bg-stone-50 border-dashed border-stone-300 opacity-60 hover:opacity-90"}">
+                      <span class="text-2xl sm:text-3xl ${got ? "" : "grayscale"}">${g.icon}</span>
+                      <span class="text-[11px] font-bold text-stone-800 leading-tight">${got ? "✅ 已獲得" : "待解鎖"}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Mini-Game Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${GAMES_META.map(g => {
+              const got = !!gameState.badges[g.id];
+              const bk = BOOKS.find(b => b.id === g.id);
+              return `
+                <article class="shelf-card rounded-3xl overflow-hidden flex flex-col">
+                  <div class="p-3 pb-0">
+                    <div class="relative rounded-2xl overflow-hidden book-paper-border cursor-pointer group" onclick="openGame('${g.id}')">
+                      <img src="${bk.illustrations.cover}" alt="${g.title}" class="w-full h-40 object-cover block transition-transform duration-300 group-hover:scale-[1.03]" />
+                      <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-xs font-bold bg-white/92 text-stone-800 shadow-sm">
+                        ${g.icon} 搭配《${g.bookTitle}》
+                      </span>
+                      ${got ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-amber-950 shadow-sm">🏅 已過關</span>` : ""}
+                    </div>
+                  </div>
+                  <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                      <div>${zySpan(g.title, 24, "!justify-start")}</div>
+                      <p class="text-sm text-stone-700 leading-relaxed">${g.summary}</p>
+                    </div>
+                    <button type="button" onclick="openGame('${g.id}')" class="w-full py-2.5 rounded-xl ${g.btnClass} text-white font-bold text-sm shadow-sm transition cursor-pointer">
+                      ${got ? "🔁 再玩一次 →" : "🎮 開始玩小遊戲 →"}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </section>
+        </div>
+      `;
+    }
 
     render();
   </script>
